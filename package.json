@@ -1,0 +1,70 @@
+{
+  "name": "voxel-mc-ui",
+  "version": "4.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "VoxelMC UI — A pixel-art Minecraft-inspired React UI/UX component library for games, blogs, websites, landing pages, and video overlays (SSR/RSC ready).",
+  "homepage": "https://wp-x.github.io/voxel-mc-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wp-x/voxel-mc-ui.git"
+  },
+  "main": "./dist-lib/index.cjs",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "require": "./dist-lib/index.cjs"
+    },
+    "./web": {
+      "types": "./dist-lib/web/index.d.ts",
+      "import": "./dist-lib/web.js",
+      "require": "./dist-lib/web.cjs"
+    },
+    "./video": {
+      "types": "./dist-lib/video/index.d.ts",
+      "import": "./dist-lib/video.js",
+      "require": "./dist-lib/video.cjs"
+    },
+    "./video-catalog.json": "./dist-lib/video-catalog.json",
+    "./tailwind-preset": {
+      "types": "./dist-lib/tailwind-preset.d.ts",
+      "import": "./dist-lib/tailwind-preset.js",
+      "require": "./dist-lib/tailwind-preset.cjs"
+    },
+    "./styles.css": "./dist-lib/styles.css",
+    "./tokens.css": "./dist-lib/styles.css",
+    "./prose.css": "./dist-lib/prose.css"
+  },
+  "files": [
+    "dist-lib",
+    "public/assets",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && cp src/lib/core/tokens.css dist-lib/styles.css && cp src/lib/core/prose.css dist-lib/prose.css && node scripts/emit_video_catalog.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

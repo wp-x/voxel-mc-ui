@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "4.0.0",
+  "generator": "voxel-mc-ui/video",
+  "generatedAt": "deterministic",
+  "aspectRatios": {
+    "16:9": {
+      "width": 1920,
+      "height": 1080,
+      "safeBottomRatio": 0.11,
+      "safeRightRatio": 0.03,
+      "contentPadding": 48,
+      "label": "16:9 横屏长视频"
+    },
+    "9:16": {
+      "width": 1080,
+      "height": 1920,
+      "safeBottomRatio": 0.125,
+      "safeRightRatio": 0.065,
+      "contentPadding": 36,
+      "label": "9:16 竖屏短视频"
+    },
+    "4:3": {
+      "width": 1440,
+      "height": 1080,
+      "safeBottomRatio": 0.2,
+      "safeRightRatio": 0.04,
+      "contentPadding": 48,
+      "label": "4:3 经典画幅"
+    },
+    "1:1": {
+      "width": 1080,
+      "height": 1080,
+      "safeBottomRatio": 0.22,
+      "safeRightRatio": 0.04,
+      "contentPadding": 44,
+      "label": "1:1 方形帖文"
+    }
+  },
+  "archetypes": [
+    {
+      "type": "chapter-bumper",
+      "componentName": "ChapterBumper",
+      "category": "creator",
+      "title": "四拍肩撞章节过场",
+      "narrativeIntent": "开启新章节或明确评测当前所在阶段",
+      "visualChange": "徽章居中登场 → 标题鎏金牌匾爆开肩撞挤压 → 章节轨道亮起",
+      "antiPattern": "不要在开场前 3 秒无信息量地拖长章节页",
+      "defaultDurationSec": 3,
+      "charBudgets": {
+        "title": 16,
+        "subtitle": 28,
+        "eyebrow": 20
+      },
+      "defaultProps": {
+        "chapterNumber": "01",
+        "title": "实测拆解",
+        "subtitle": "看 Agent 怎么真正干活"
+      }
+    },
+    {
+      "type": "concept-reframe",
+      "componentName": "ConceptReframeCard",
+      "category": "creator",
+      "title": "认知纠错反转卡",
+      "narrativeIntent": "先破除大众误区，再抛出实测结论",
+      "visualChange": "旧认知卡出现 → 红石划叉抖动退场 → 绿宝石/鎏金真相卡带粒子砸入",
+      "antiPattern": "不要塞满长段解释，每张卡只留 1 句核心判断",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "mythText": 24,
+        "truthText": 26
+      },
+      "defaultProps": {
+        "mythText": "AI 写代码只会盲猜",
+        "truthText": "先读[全局上下文]再动刀"
+      }
+    },
+    {
+      "type": "agent-composer",
+      "componentName": "AgentComposerScene",
+      "category": "agent",
+      "title": "指令与物品槽注入",
+      "narrativeIntent": "还原向 Claude / Agent 喂文件、MCP、Skill 并按下执行的过程",
+      "visualChange": "上下文芯片依次卡入槽位 → 逐字敲入指令 → 像素指针飞向按钮点击派发",
+      "antiPattern": "不要整屏抄口播稿，Prompt 只写 1 句真指令",
+      "defaultDurationSec": 4.5,
+      "charBudgets": {
+        "promptText": 46,
+        "chipLabel": 20
+      },
+      "defaultProps": {
+        "agentName": "Claude Code",
+        "modelLabel": "Opus 4.6",
+        "promptText": "重构视频舞台并补齐竖屏安全区"
+      }
+    },
+    {
+      "type": "agent-thinking",
+      "componentName": "AgentThinkingBeat",
+      "category": "agent",
+      "title": "深度思考蓄力拍",
+      "narrativeIntent": "在派发指令和调用工具之间留出高克制的推理呼吸拍",
+      "visualChange": "八角星环脉动 + 耗时/Token 跳数 + 3 条核心拆解思路牌依次锁定",
+      "antiPattern": "不要放花哨转圈 Loading，保持克制留白让结论更有分量",
+      "defaultDurationSec": 3,
+      "charBudgets": {
+        "modelLabel": 16,
+        "thoughtText": 16
+      },
+      "defaultProps": {
+        "modelLabel": "深度推理规划中",
+        "targetDurationSec": 3.2,
+        "targetTokens": 1480
+      }
+    },
+    {
+      "type": "tool-circuit",
+      "componentName": "ToolCircuitTrace",
+      "category": "agent",
+      "title": "红石工具链与自愈电路",
+      "narrativeIntent": "还原 Agent 读取文件、调 MCP、跑命令，甚至报错后自动重试修复",
+      "visualChange": "能量包沿红石电路冲向节点 → 绿宝石通关（或红石闪错 → 自动修复转绿）",
+      "antiPattern": "节点数控制在 3–5 个，避免信息过密",
+      "defaultDurationSec": 5,
+      "charBudgets": {
+        "tool": 16,
+        "target": 28,
+        "resultBadge": 12
+      },
+      "defaultProps": {
+        "title": "工具链与 MCP 调度",
+        "hubLabel": "Claude 主脑"
+      }
+    },
+    {
+      "type": "approval-gate",
+      "componentName": "ApprovalGateScene",
+      "category": "agent",
+      "title": "人工审批门 / 全自动拨杆",
+      "narrativeIntent": "展示高风险命令行人工授权敲回车，或切换 Autopilot 巡航模式",
+      "visualChange": "深色终端展示危险命令 → 实体石键帽按下 ⏎ → 翡翠绿授权印章砸落",
+      "antiPattern": "命令只保留关键 1 行，禁止堆叠完整终端日志",
+      "defaultDurationSec": 3.5,
+      "charBudgets": {
+        "title": 16,
+        "command": 56
+      },
+      "defaultProps": {
+        "variant": "permission-card",
+        "title": "高风险命令等待确认"
+      }
+    },
+    {
+      "type": "subagent-chorus",
+      "componentName": "SubagentChorusScene",
+      "category": "agent",
+      "title": "多 Agent 并行合成台",
+      "narrativeIntent": "表现 Swarm / Subagents 多工位同步开工并收拢为成品",
+      "visualChange": "主任务分裂为 4 个工位并行跑分段条打勾 → 向中心坍缩 → 鎏金成品卡爆发",
+      "antiPattern": "每个工位只写职责 + 一句动作，不超过 16 字",
+      "defaultDurationSec": 4.5,
+      "charBudgets": {
+        "masterTask": 20,
+        "role": 12,
+        "task": 16
+      },
+      "defaultProps": {
+        "masterTask": "并发完成 v4.0 升级"
+      }
+    },
+    {
+      "type": "diff-to-outcome",
+      "componentName": "DiffToOutcomeScene",
+      "category": "agent",
+      "title": "Diff 瀑布收拢为结论",
+      "narrativeIntent": "让不看代码的观众一秒懂 Agent 改了多少、带来了什么结果",
+      "visualChange": "红绿 Diff 瀑布高速滚动 → 瞬间收拢为 3 张人话结论牌 + 248/248 PASS 跳数",
+      "antiPattern": "不要让观众停下来读 Diff，滚动只为表达改动体量",
+      "defaultDurationSec": 4.5,
+      "charBudgets": {
+        "filename": 32,
+        "summaryTitle": 10,
+        "summaryDetail": 20
+      },
+      "defaultProps": {
+        "filename": "src/lib/video/VideoStage.tsx"
+      }
+    },
+    {
+      "type": "arena-duel",
+      "componentName": "ArenaDuelScene",
+      "category": "benchmark",
+      "title": "双模型同台竞技对决",
+      "narrativeIntent": "对比两个模型或工作流的耗时、Token 消耗与步骤完成度",
+      "visualChange": "16:9 左右（9:16 上下）同题竞速跑表 → 能量槽对比 → 胜者触发紫金跑马灯与结论横幅",
+      "antiPattern": "使用同一任务和同一 Token 上限刻度保证公平",
+      "defaultDurationSec": 4.5,
+      "charBudgets": {
+        "taskPrompt": 22,
+        "name": 16,
+        "verdictBanner": 22
+      },
+      "defaultProps": {
+        "taskPrompt": "从零生成带音效演示分镜"
+      }
+    },
+    {
+      "type": "measured-bars",
+      "componentName": "MeasuredBarsScene",
+      "category": "benchmark",
+      "title": "同刻度实测柱状图",
+      "narrativeIntent": "量化展示多组测试成绩、延迟或成本差异",
+      "visualChange": "统一刻度基线 → 浮雕像素柱弹性生长 → 端点数字同步爬升并高亮冠军",
+      "antiPattern": "严禁截断 Y 轴/X 轴起点夸大差距，始终从 0 开始",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "title": 18,
+        "subtitle": 28,
+        "label": 12
+      },
+      "defaultProps": {
+        "title": "端到端任务一次通过率",
+        "unit": "%"
+      }
+    },
+    {
+      "type": "voxel-3d-chart",
+      "componentName": "Voxel3DChartScene",
+      "category": "benchmark",
+      "title": "真 3D 六面体素柱状图",
+      "narrativeIntent": "作为视觉锤高潮收尾：由上一幕体素方块放平为等轴地基，逐层向上长高为六面体素立体柱阵并伴随 3D 环绕运镜",
+      "visualChange": "平面体素块躺平为等轴 3D 蓝图底座 → 砖层逐格向上挤出长高 → 顶冠悬浮数字跳表 + 3D 轨道环绕扫视",
+      "antiPattern": "始终从 0 基线起长，柱数控制在 3–4 根，确保顶冠数值清晰无遮挡",
+      "defaultDurationSec": 4.5,
+      "charBudgets": {
+        "title": 18,
+        "subtitle": 28,
+        "label": 12
+      },
+      "defaultProps": {
+        "title": "一次交付可用率（3D 体素实测）",
+        "unit": "%"
+      }
+    },
+    {
+      "type": "before-after-wipe",
+      "componentName": "BeforeAfterWipeScene",
+      "category": "benchmark",
+      "title": "扫描线前后对比擦除",
+      "narrativeIntent": "直观展示重构、加装 Skill 或流程升级前后的质变",
+      "visualChange": "金色像素激光线横扫（竖屏纵扫），将红石旧状态擦除为绿宝石新状态",
+      "antiPattern": "前后要点严格 1 对 1 对齐，不超过 3 条",
+      "defaultDurationSec": 3.8,
+      "charBudgets": {
+        "title": 18,
+        "beforeTitle": 14,
+        "afterTitle": 14,
+        "bullet": 16
+      },
+      "defaultProps": {
+        "title": "工作流改造前后对比"
+      }
+    },
+    {
+      "type": "terminal-session",
+      "componentName": "TerminalSessionScene",
+      "category": "agent",
+      "title": "模拟终端 CLI 实操窗口",
+      "narrativeIntent": "剧本提到终端、CLI、claude 命令、读取文件、跑测试或报错堆栈时使用",
+      "visualChange": "黑曜石终端逐字敲入命令 → ⏎ RUN 闪烁 → 流式工具调用 + 红绿 inline diff + 绿条单测通关",
+      "antiPattern": "严禁把口播文案写进终端，只放真实短命令、路径与 UI 状态 token",
+      "defaultDurationSec": 4.3,
+      "charBudgets": {
+        "windowTitle": 32,
+        "command": 44
+      },
+      "defaultProps": {
+        "windowTitle": "zsh — ~/payment-service",
+        "command": "claude \"fix duplicate webhook charge\""
+      }
+    },
+    {
+      "type": "workspace-simulation",
+      "componentName": "WorkspaceSimulationScene",
+      "category": "agent",
+      "title": "双窗口实景工作流对比",
+      "narrativeIntent": "对比「人肉复制粘贴 vs Agent 直改」或「写 500 字小作文 vs 插 Skill 芯片执行」",
+      "visualChange": "旧窗口模拟翻车（⌘C→⌘V 爆红错 / 字符暴涨 FAIL）→ 弹簧切换为新 IDE/Skill 工作区直接通关",
+      "antiPattern": "绝不用大段文字卡解释区别，直接把新旧软件界面画出来演一遍",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "oldWindowTitle": 28,
+        "newWindowTitle": 32,
+        "slashCommand": 24
+      },
+      "defaultProps": {
+        "variant": "essay-vs-skill",
+        "targetFile": "src/auth/token.ts",
+        "slashCommand": "/review #109"
+      }
+    },
+    {
+      "type": "code-editor",
+      "componentName": "CodeEditorScene",
+      "category": "agent",
+      "title": "模拟 IDE 自动巡航打补丁",
+      "narrativeIntent": "展示自动巡航模式、代码扫描定位 Bug、内联替换补丁并自动跑测试",
+      "visualChange": "顶栏开关切 ⚡ AUTOPILOT → 金色扫描线扫过代码 → 红线压缩替换为绿线补丁 → 底部测试条全绿",
+      "antiPattern": "代码行数控制在 6–8 行关键核心逻辑，保留大字号清晰可读",
+      "defaultDurationSec": 4.1,
+      "charBudgets": {
+        "windowTitle": 30,
+        "passBadge": 24
+      },
+      "defaultProps": {
+        "windowTitle": "Voxel IDE — webhook.ts",
+        "bugLineNo": 4
+      }
+    },
+    {
+      "type": "anatomy-cutaway",
+      "componentName": "AnatomyCutawayScene",
+      "category": "explainer",
+      "title": "3D 等轴体素爆炸分层解剖",
+      "narrativeIntent": "拆解芯片架构、系统分层、生物/机械构造或产品技术栈的内部结构与瓶颈定位",
+      "visualChange": "3–4 层等轴 3D 体素板沿 +Z 弹性分离 → 中央激光数据束贯通核心 → 右侧指标卡依次亮起并高亮瓶颈层",
+      "antiPattern": "分层数控制在 3–4 层，每层只写 1 句结构职责，禁止塞入大段教科书说明",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "title": 24,
+        "subtitle": 34,
+        "coreThesis": 34
+      },
+      "defaultProps": {
+        "title": "GPU 推理四层架构解剖",
+        "subtitle": "拆透大模型吞吐为什么卡在显存墙",
+        "badge": "ANATOMY CUTAWAY",
+        "explodeStartFrame": 12
+      }
+    },
+    {
+      "type": "funnel-flow",
+      "componentName": "FunnelFlowScene",
+      "category": "explainer",
+      "title": "3D 浮雕体素阶梯损耗漏斗",
+      "narrativeIntent": "量化拆解能量效率、算力利用率、转化漏斗或成本逐级损耗的去向",
+      "visualChange": "宽窄递减的 3D 像素溜槽逐级亮起跳数 → 能量包向下灌注 → 右侧红石排气管标出损耗去向 → 底部鎏金定论爆发",
+      "antiPattern": "阶梯控制在 3–4 级，数值必须严格递减并标清每级核心损耗原因",
+      "defaultDurationSec": 3.8,
+      "charBudgets": {
+        "title": 24,
+        "subtitle": 34,
+        "verdictBadge": 18,
+        "verdictDetail": 30
+      },
+      "defaultProps": {
+        "title": "从理论峰值到真实有效吞吐",
+        "subtitle": "4 级算力损耗追踪",
+        "unit": "%"
+      }
+    },
+    {
+      "type": "timeline-chronicle",
+      "componentName": "TimelineChronicleScene",
+      "category": "explainer",
+      "title": "3D 鎏金时代演进长轴",
+      "narrativeIntent": "讲述历史大事记、技术代际演进、品牌起伏或关键转折点复盘",
+      "visualChange": "金色红石彗星沿刻度长轴高速推进 → 依次点燃时代信标并弹出里程碑卡 → 关键转折年触发烟花高光与终局横幅",
+      "antiPattern": "里程碑控制在 3–4 个关键年份，仅标记 1 个核心 turningPoint 避免失焦",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "title": 24,
+        "subtitle": 32,
+        "climaxBanner": 32
+      },
+      "defaultProps": {
+        "title": "顶级平台十三年演进长轴",
+        "eraBadge": "2012 — 2025"
+      }
+    },
+    {
+      "type": "evidence-dossier",
+      "componentName": "EvidenceDossierScene",
+      "category": "explainer",
+      "title": "侦探卷宗与证据红线看板",
+      "narrativeIntent": "用于人物档案、商业调查、财经拆解、事实核查与多线索交叉佐证",
+      "visualChange": "左侧主体档案卡锁定 → 发光红线逐条拉直连向右侧证据卡 → 最终重锤物理盖下倾斜鉴定印章并触发震屏",
+      "antiPattern": "证据线索严格控制在 3 条内，结论印章不超过 8 字以保证盖章冲击力",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "title": 24,
+        "caseCode": 16,
+        "verdictStamp": 12
+      },
+      "defaultProps": {
+        "caseCode": "CASE #204",
+        "title": "顶级平台商业卷宗档案",
+        "verdictStamp": "网络效应锁定",
+        "verdictTone": "emerald"
+      }
+    },
+    {
+      "type": "causal-flywheel",
+      "componentName": "CausalFlywheelScene",
+      "category": "explainer",
+      "title": "正反馈因果飞轮引擎",
+      "narrativeIntent": "拆解商业模式护城河、增长飞轮、经济复利循环或系统正反馈闭环",
+      "visualChange": "4 个顺时针因果节点逐一点燃并沿导管泵送能量包 → 闭环刹那中央 12 齿像素飞轮高速加速并触发绿宝石过载",
+      "antiPattern": "固定 4 节点顺时针闭环，每节点标题不超过 10 字，确保因果箭头发力清晰",
+      "defaultDurationSec": 4,
+      "charBudgets": {
+        "title": 24,
+        "subtitle": 32,
+        "coreTitle": 10,
+        "loopBadge": 22
+      },
+      "defaultProps": {
+        "title": "平台复利增长飞轮闭环",
+        "coreTitle": "生态复利",
+        "coreMetric": "4.2×"
+      }
+    },
+    {
+      "type": "matrix-quadrant",
+      "componentName": "MatrixQuadrantScene",
+      "category": "explainer",
+      "title": "2×2 战略坐标四象限棋盘",
+      "narrativeIntent": "对比行业竞争格局、技术路线选型、历史阵营定位或风险收益权衡",
+      "visualChange": "双轴蓝图坐标高速扫出 → 实体体素棋子错峰砸落坐标点 → 右上角胜出区亮起雷达锁定环与粒子定胜",
+      "antiPattern": "棋子控制在 4–5 个且坐标分散在 [12..88]，避免文字铭牌互相重叠",
+      "defaultDurationSec": 3.8,
+      "charBudgets": {
+        "title": 24,
+        "subtitle": 32,
+        "xAxisLabel": 16,
+        "yAxisLabel": 16,
+        "verdictBadge": 18
+      },
+      "defaultProps": {
+        "title": "技术与商业路线战略四象限",
+        "xAxisLabel": "执行效率",
+        "yAxisLabel": "长期壁垒"
+      }
+    }
+  ],
+  "presets": [
+    "claude-review",
+    "arena-benchmark",
+    "vertical-short",
+    "morph-hammer-short",
+    "morph-hammer-review",
+    "science-explainer",
+    "business-commentary",
+    "explainer-short"
+  ]
+}

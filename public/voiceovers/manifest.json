@@ -1,0 +1,242 @@
+{
+  "generatedAt": "2026-12-27T08:02:54.217Z",
+  "endpoint": "env:INDEXTTS2_URL",
+  "atempo": 1.12,
+  "presets": {
+    "science-explainer": {
+      "bgmStyle": "tech-pulse",
+      "bgmVolume": 0.26,
+      "totalFrames": 1131,
+      "scenes": [
+        {
+          "id": "sci1-anatomy",
+          "voiceover": "把 GPU 四层架构剖开看，逐字生成时八成时间，其实都耗在 HBM 显存墙搬运权重。",
+          "wavPath": "voiceovers/science-explainer/sci1-anatomy.wav",
+          "voiceDurationSec": 6.62,
+          "startOffsetSec": 0.16,
+          "durationFrames": 218
+        },
+        {
+          "id": "sci2-funnel",
+          "voiceover": "理论算力百分之百，扣掉显存等待、KV 碎片和小批调度，单卡利用率只剩百分之十八。",
+          "wavPath": "voiceovers/science-explainer/sci2-funnel.wav",
+          "voiceDurationSec": 6.51,
+          "startOffsetSec": 0.16,
+          "durationFrames": 215
+        },
+        {
+          "id": "sci3-flywheel",
+          "voiceover": "靠 KV 缓存复用、动态合批和权重压缩降显存，四大杠杆串起三点六倍吞吐加速飞轮。",
+          "wavPath": "voiceovers/science-explainer/sci3-flywheel.wav",
+          "voiceDurationSec": 7.66,
+          "startOffsetSec": 0.16,
+          "durationFrames": 250
+        },
+        {
+          "id": "sci4-matrix",
+          "voiceover": "把四种部署路线摆上四象限，FP4 叠加分页注意力，直接锁定右上角满血最优区。",
+          "wavPath": "voiceovers/science-explainer/sci4-matrix.wav",
+          "voiceDurationSec": 6.82,
+          "startOffsetSec": 0.16,
+          "durationFrames": 224
+        },
+        {
+          "id": "sci5-3dchart",
+          "voiceover": "拉成三维柱阵直观对比，满血方案吞吐飙到百分之九十四，几乎把单卡算力彻底榨干。",
+          "wavPath": "voiceovers/science-explainer/sci5-3dchart.wav",
+          "voiceDurationSec": 6.34,
+          "startOffsetSec": 0.16,
+          "durationFrames": 224
+        }
+      ]
+    },
+    "business-commentary": {
+      "bgmStyle": "editorial-groove",
+      "bgmVolume": 0.26,
+      "totalFrames": 1072,
+      "scenes": [
+        {
+          "id": "biz1-dossier",
+          "voiceover": "调出这份商业卷宗，头部平台的护城河全靠三条铁证，双边网络、重投履约和生态锁定。",
+          "wavPath": "voiceovers/business-commentary/biz1-dossier.wav",
+          "voiceDurationSec": 6.58,
+          "startOffsetSec": 0.16,
+          "durationFrames": 217
+        },
+        {
+          "id": "biz2-timeline",
+          "voiceover": "拉开十三年时间轴，真正拉开代差的不可逆拐点，是二零二零年全面开放生态那一步。",
+          "wavPath": "voiceovers/business-commentary/biz2-timeline.wav",
+          "voiceDurationSec": 6.63,
+          "startOffsetSec": 0.16,
+          "durationFrames": 218
+        },
+        {
+          "id": "biz3-matrix",
+          "voiceover": "放进竞争四象限一眼看穿，纯靠补贴和工具很难长青，唯有生态底座稳占终局霸主区。",
+          "wavPath": "voiceovers/business-commentary/biz3-matrix.wav",
+          "voiceDurationSec": 6.81,
+          "startOffsetSec": 0.16,
+          "durationFrames": 224
+        },
+        {
+          "id": "biz4-flywheel",
+          "voiceover": "一旦低价入口、数据沉淀和成本摊薄连成复利飞轮，对手烧再多钱也根本追不上。",
+          "wavPath": "voiceovers/business-commentary/biz4-flywheel.wav",
+          "voiceDurationSec": 6.22,
+          "startOffsetSec": 0.16,
+          "durationFrames": 206
+        },
+        {
+          "id": "biz5-3dchart",
+          "voiceover": "看三年留存率三维对比，生态飞轮高达百分之八十八，而纯买量一波流只剩不到两成。",
+          "wavPath": "voiceovers/business-commentary/biz5-3dchart.wav",
+          "voiceDurationSec": 5.76,
+          "startOffsetSec": 0.16,
+          "durationFrames": 207
+        }
+      ]
+    },
+    "explainer-short": {
+      "bgmStyle": "editorial-groove",
+      "bgmVolume": 0.26,
+      "totalFrames": 842,
+      "scenes": [
+        {
+          "id": "es1-dossier",
+          "voiceover": "顶级产品为何越滚越强？调出档案，三条线索直接揭底。",
+          "wavPath": "voiceovers/explainer-short/es1-dossier.wav",
+          "voiceDurationSec": 4.96,
+          "startOffsetSec": 0.16,
+          "durationFrames": 168
+        },
+        {
+          "id": "es2-anatomy",
+          "voiceover": "剖开三层结构，表层拼极简体验，底层靠资产和飞轮锁死用户。",
+          "wavPath": "voiceovers/explainer-short/es2-anatomy.wav",
+          "voiceDurationSec": 5.03,
+          "startOffsetSec": 0.16,
+          "durationFrames": 171
+        },
+        {
+          "id": "es3-flywheel",
+          "voiceover": "单点价值触发裂变，数据反哺迭代，四个齿轮咬合越转越快。",
+          "wavPath": "voiceovers/explainer-short/es3-flywheel.wav",
+          "voiceDurationSec": 4.62,
+          "startOffsetSec": 0.16,
+          "durationFrames": 158
+        },
+        {
+          "id": "es4-funnel",
+          "voiceover": "漏斗一路筛下来，近一半用户沉淀成资产，还会免费替你传播。",
+          "wavPath": "voiceovers/explainer-short/es4-funnel.wav",
+          "voiceDurationSec": 4.54,
+          "startOffsetSec": 0.16,
+          "durationFrames": 156
+        },
+        {
+          "id": "es5-3dchart",
+          "voiceover": "三年留存三维对比，飞轮生态高达百分之九十三，远甩纯买量产品。",
+          "wavPath": "voiceovers/explainer-short/es5-3dchart.wav",
+          "voiceDurationSec": 5.17,
+          "startOffsetSec": 0.16,
+          "durationFrames": 189
+        }
+      ]
+    },
+    "morph-hammer-review": {
+      "bgmStyle": "tech-pulse",
+      "bgmVolume": 0.26,
+      "totalFrames": 985,
+      "scenes": [
+        {
+          "id": "mhr1-sim",
+          "voiceover": "别再复制粘贴五百字小作文了，把规矩直接插进 Skill 装备槽，干活才够稳。",
+          "wavPath": "voiceovers/morph-hammer-review/mhr1-sim.wav",
+          "voiceDurationSec": 5.49,
+          "startOffsetSec": 0.16,
+          "durationFrames": 184
+        },
+        {
+          "id": "mhr2-term",
+          "voiceover": "终端一行指令直连仓库和数据库，自动揪出重复扣款漏洞，顺手写好补丁跑通单测。",
+          "wavPath": "voiceovers/morph-hammer-review/mhr2-term.wav",
+          "voiceDurationSec": 5.86,
+          "startOffsetSec": 0.16,
+          "durationFrames": 195
+        },
+        {
+          "id": "mhr3-ide",
+          "voiceover": "切到自动巡航模式，扫描线精准锁住风险代码，一键替换成幂等锁补丁，单测全绿。",
+          "wavPath": "voiceovers/morph-hammer-review/mhr3-ide.wav",
+          "voiceDurationSec": 5.8,
+          "startOffsetSec": 0.16,
+          "durationFrames": 194
+        },
+        {
+          "id": "mhr4-circuit",
+          "voiceover": "就算并发测试偶发报错，红石工具回路也会自己读完堆栈，自动重跑修复直到全绿。",
+          "wavPath": "voiceovers/morph-hammer-review/mhr4-circuit.wav",
+          "voiceDurationSec": 6.57,
+          "startOffsetSec": 0.16,
+          "durationFrames": 217
+        },
+        {
+          "id": "mhr5-3dchart",
+          "voiceover": "同仓库实测三维对比，满血 Skill 栈一次通过率飙到百分之九十四，是裸跑的三倍多。",
+          "wavPath": "voiceovers/morph-hammer-review/mhr5-3dchart.wav",
+          "voiceDurationSec": 5.37,
+          "startOffsetSec": 0.16,
+          "durationFrames": 195
+        }
+      ]
+    },
+    "morph-hammer-short": {
+      "bgmStyle": "editorial-groove",
+      "bgmVolume": 0.26,
+      "totalFrames": 899,
+      "scenes": [
+        {
+          "id": "mh1-sim",
+          "voiceover": "高手用 Claude 从不写小作文，直接把团队规范插进 Skill 装备槽。",
+          "wavPath": "voiceovers/morph-hammer-short/mh1-sim.wav",
+          "voiceDurationSec": 4.26,
+          "startOffsetSec": 0.16,
+          "durationFrames": 147
+        },
+        {
+          "id": "mh2-term",
+          "voiceover": "终端一行指令审查一百零九号代码，秒换安全校验补丁，单测全绿。",
+          "wavPath": "voiceovers/morph-hammer-short/mh2-term.wav",
+          "voiceDurationSec": 5.34,
+          "startOffsetSec": 0.16,
+          "durationFrames": 180
+        },
+        {
+          "id": "mh3-ide",
+          "voiceover": "打开自动巡航，扫描线定位鉴权漏洞，原地替换补丁并跑通全部测试。",
+          "wavPath": "voiceovers/morph-hammer-short/mh3-ide.wav",
+          "voiceDurationSec": 5.62,
+          "startOffsetSec": 0.16,
+          "durationFrames": 188
+        },
+        {
+          "id": "mh4-circuit",
+          "voiceover": "红石工具回路把规矩焊死，哪怕单测偶发超时，也能自己修到全绿。",
+          "wavPath": "voiceovers/morph-hammer-short/mh4-circuit.wav",
+          "voiceDurationSec": 5.54,
+          "startOffsetSec": 0.16,
+          "durationFrames": 186
+        },
+        {
+          "id": "mh5-3dchart",
+          "voiceover": "三维实测对比，Skill 工作流可用率高达百分之九十三，比裸跑整整翻三倍。",
+          "wavPath": "voiceovers/morph-hammer-short/mh5-3dchart.wav",
+          "voiceDurationSec": 5.46,
+          "startOffsetSec": 0.16,
+          "durationFrames": 198
+        }
+      ]
+    }
+  }
+}

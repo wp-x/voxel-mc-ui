@@ -1,0 +1,63 @@
+# VoxelMC UI v4.0 — AI Agent Master Specification (`llms.txt`)
+
+> Pixel-art Minecraft / RPG-grade React UI library & all-domain video motion SDK.
+> Live Interactive Workbench: https://wp-x.github.io/voxel-mc-ui/
+> GitHub Repository: https://github.com/wp-x/voxel-mc-ui
+> GitHub Wiki: https://github.com/wp-x/voxel-mc-ui/wiki
+> Machine-Readable Video Catalog (21 archetypes): https://wp-x.github.io/voxel-mc-ui/video-catalog.json
+> Full Copyable Agent System Prompt: https://wp-x.github.io/voxel-mc-ui/AGENT_PROMPT.md
+
+## 1. Core Architecture & Constraints
+- **Zero external runtime dependencies**: `react` and `react-dom` only.
+- **Visual DNA**: Five tactile voxel materials (Cyan-stone chamfered plaque `PixelPlaque`, olive stepped notched card `PixelCardFrame`, gilded octagonal panel `GildedOctagonPanel`, 4fps purple-gold marquee, beveled stone button `McStoneButton`).
+- **7 Biome Themes**:
+  - Light (reading/editorial/explainers): `parchment`, `sandstone`
+  - Dark (tech/gaming/science): `dawn`, `hidden`, `spring`, `summer`, `autumn`
+- **Built-in Assets**: 184 pixel icons (`PixelIcon`), 12× 3x3 transparent sprite atlases (`PixelAtlasSprite`), 8 high-res pixel illustrations (`PixelIllustration`), 18 deterministic procedural SFX cues (`soundEngine`), 4 stereo procedural BGM styles (`voxelBeatEngine`).
+
+## 2. Package Entry Points
+- `voxel-mc-ui`: Full export (Core, Controls, Surfaces, HUD, Feedback, Combat/Game Systems, Web/Blog, Video Motion SDK).
+- `voxel-mc-ui/web`: Lightweight blog, landing page, and website entry (`SiteNavbar`, `HeroBanner`, `FeatureGrid`, `ArticleHeader`, `PostCard`, `PixelProse`, `CalloutBlock`, `PixelCodeBlock`, `PricingCard`, `SiteFooter`, `McThemeToggle`).
+- `voxel-mc-ui/video`: Video Stage, 3D Director Engines (`MorphHammerStage`, `CameraWorld3D`, `SceneSequence`), 21 Scene Archetypes, `StoryboardPlayer`, `VOXEL_VIDEO_CATALOG`, `VOXEL_VIDEO_PRESETS`, `mixStoryboardSoundtrackToWav`.
+- `voxel-mc-ui/video-catalog.json`: Machine-readable JSON catalog of all 21 video archetypes, character budgets, and presets.
+- `voxel-mc-ui/styles.css` & `voxel-mc-ui/prose.css`: Zero-JS static site typography and 7 theme tokens.
+- `voxel-mc-ui/tailwind-preset`: Tailwind v3/v4 safe preset.
+
+## 3. All-Domain Video Archetypes (21 Total)
+### Explainer & Commentary (`category: "explainer"` — 6)
+- `anatomy-cutaway` (`AnatomyCutawayScene`): True 3D isometric exploded voxel strata cutaway + core laser beam (hardware, chip, AI architecture, biology, engineering).
+- `funnel-flow` (`FunnelFlowScene`): Proportional descending 3D voxel chutes + redstone exhaust loss pipes (compute/energy efficiency, conversion funnel, cost breakdown).
+- `timeline-chronicle` (`TimelineChronicleScene`): Sweeping golden comet chronicle rail + sculpted era pillars (history, biography, tech evolution, brand rise).
+- `evidence-dossier` (`EvidenceDossierScene`): Detective/intelligence voxel dossier board + glowing clue strings + slamming conclusion stamp (investigative commentary, finance, fact-check).
+- `causal-flywheel` (`CausalFlywheelScene`): Spinning mechanical voxel dual-gear reactor + 4 clockwise feedback nodes (business models, growth loops, economics).
+- `matrix-quadrant` (`MatrixQuadrantScene`): Carved 2x2 strategy coordinate board + animated token drops + illuminated winner zone (competitive landscape, tech selection).
+
+### AI & Agent Live Simulation (`category: "agent"` — 9)
+- `workspace-simulation` (`WorkspaceSimulationScene`): Dual-window workflow contrast (`copy-paste-vs-agent` or `essay-vs-skill`).
+- `terminal-session` (`TerminalSessionScene`): Obsidian CRT CLI typing + tool execution + inline diff + test bar.
+- `code-editor` (`CodeEditorScene`): Voxel IDE Autopilot toggle + scan laser + inline patch + vitest suite verification.
+- `tool-circuit` (`ToolCircuitTrace`): Orthogonal redstone/emerald tool circuit with `error-then-heal` self-recovery.
+- `agent-composer`, `agent-thinking`, `approval-gate`, `subagent-chorus`, `diff-to-outcome`.
+
+### Benchmark & 3D Data (`category: "benchmark"` — 4) + Creator Packaging (`category: "creator"` — 2)
+- `voxel-3d-chart` (`Voxel3DChartScene`): True 6-face CSS-3D isometric voxel prism columns growing brick-by-brick out of foundation pads with orbiting 3D camera.
+- `measured-bars`, `arena-duel`, `before-after-wipe`, `chapter-bumper`, `concept-reframe`.
+
+## 4. Dual 3D Director Modes & 7 AE Visual Hammers
+- `cameraMode: "morph-hammer"`: 3-phase zero-clipping AE 3D camera whip-dive -> isolated Visual Hammer chamber -> slam pullback.
+  - 7 Hammers: `skill-rack`, `emerald-patch`, `energy-bar`, `voxel-bricks`, `gear-core`, `dossier-seal`, `crown-emblem`.
+- `cameraMode: "world-3d"`: One-take infinite 3D canvas connected by glowing floor highways (true 16:9 `1520x856` landscape & native `9:16` portrait).
+- `cameraMode: "sequence"`: Classic 2D transitions.
+
+## 5. Audio, Voiceover Sync & One-Command Render Pipeline
+- Procedural stereo BGM styles (`audio.bgmStyle`): `tech-pulse` (120 BPM), `editorial-groove` (114 BPM), `arena-hype` (126 BPM), `minimal-focus` (102 BPM), or `none`.
+- Voiceover sync (`scripts/synthesize_voiceover.mjs`): Reads `INDEXTTS2_URL` from `.env.local` (or `--endpoint`) -> FFmpeg `1.12x` studio mastering -> writes `public/voiceovers/manifest.json` -> mixes voice + `-4.7 dB` sidechain-ducked BGM (`bgmVolume: 0.26`) + SFX into `public/sfx/<preset>.wav`.
+- Remotion H.265 render: `pnpm --dir remotion-studio exec remotion render <CompId> ../out/video.mp4 --codec h265`
+- Local zero-dependency render: `node scripts/render_video.mjs --storyboard ./my.json --aspect 16:9 --theme dawn --out out/video.mp4`
+
+## 6. Playable Voiced Demo Videos (Web H.264)
+- Hardcore Science (16:9 Morph-Hammer): https://wp-x.github.io/voxel-mc-ui/demos/01-science-gpu-16x9.mp4
+- Business Commentary (16:9 World-3D): https://wp-x.github.io/voxel-mc-ui/demos/02-business-moat-16x9.mp4
+- Explainer Short (9:16 Morph-Hammer): https://wp-x.github.io/voxel-mc-ui/demos/03-explainer-flywheel-9x16.mp4
+- AI Review (16:9 Morph-Hammer): https://wp-x.github.io/voxel-mc-ui/demos/04-ai-review-morph-16x9.mp4
+- AI Workflow Short (9:16 Morph-Hammer): https://wp-x.github.io/voxel-mc-ui/demos/05-ai-workflow-morph-9x16.mp4

@@ -1,0 +1,303 @@
+{
+  "id": "vertical-short",
+  "title": "30 秒看懂：为什么高手用 Claude 从不写小作文？",
+  "description": "9:16 羊皮纸短视频样板：全程模拟 Chat/Skill 装备、终端打字执行与 IDE 自动巡航打补丁，底部预留干净字幕区，零大字报。",
+  "aspectRatio": "9:16",
+  "theme": "parchment",
+  "fps": 30,
+  "backdrop": "voxel-grid",
+  "cameraMode": "world-3d",
+  "showSubtitles": false,
+  "watermark": {
+    "label": "灵感回路 · 实测",
+    "icon": "web_quill_ink"
+  },
+  "presenter": {
+    "enabled": true,
+    "mode": "avatar",
+    "name": "灵感回路",
+    "role": "像素虚拟主讲 · 9:16",
+    "avatarIcon": "avatar_scholar"
+  },
+  "scenes": [
+    {
+      "id": "v1-sim",
+      "type": "workspace-simulation",
+      "label": "小作文vs芯片",
+      "durationFrames": 120,
+      "transition": "cut",
+      "camera": "dolly-down",
+      "cameraShakeFrames": [
+        34,
+        56
+      ],
+      "presenterMood": "敲黑板",
+      "voiceover": "别再每次打开 Claude 都现编五百字小作文了，真正的高手早就把规矩装成芯片插上去。",
+      "props": {
+        "variant": "essay-vs-skill",
+        "switchFrame": 56,
+        "targetFile": "src/auth/token.ts",
+        "slashCommand": "/review #109",
+        "skillChips": [
+          {
+            "label": "CLAUDE.md",
+            "kind": "file"
+          },
+          {
+            "label": "review.skill",
+            "kind": "skill"
+          },
+          {
+            "label": "github-mcp",
+            "kind": "mcp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-terminal",
+      "type": "terminal-session",
+      "label": "终端实操",
+      "durationFrames": 125,
+      "transition": "push",
+      "transitionFrames": 14,
+      "camera": "dolly-down",
+      "cameraShakeFrames": [
+        38
+      ],
+      "presenterMood": "实测拆解",
+      "voiceover": "打开终端敲下短短一行 /review 109，它自己读规范、扫代码、出补丁并跑通单测。",
+      "props": {
+        "windowTitle": "zsh — ~/auth-service",
+        "shellBadge": "claude · TTY",
+        "cwd": "~/auth-service",
+        "gitBranch": "pr-109",
+        "command": "claude /review 109",
+        "typeStartFrame": 8,
+        "charsPerSec": 20,
+        "enterFrame": 38,
+        "entries": [
+          {
+            "appearFrame": 44,
+            "kind": "tool",
+            "label": "Read",
+            "text": "CLAUDE.md",
+            "badge": "rules"
+          },
+          {
+            "appearFrame": 54,
+            "kind": "tool",
+            "label": "Scan",
+            "text": "src/auth/token.ts",
+            "badge": "JWT"
+          },
+          {
+            "appearFrame": 66,
+            "kind": "diff-del",
+            "text": "jwt.decode(raw)",
+            "badge": "UNSAFE"
+          },
+          {
+            "appearFrame": 76,
+            "kind": "diff-add",
+            "text": "jwt.verify(raw, SECRET)",
+            "badge": "FIXED"
+          },
+          {
+            "appearFrame": 88,
+            "kind": "test-pass",
+            "text": "vitest · 32/32 PASS",
+            "badge": "0.9s"
+          }
+        ],
+        "summaryFooter": {
+          "appearFrame": 102,
+          "statusText": "✓ PR #109 VERIFIED",
+          "metricText": "32/32 PASS"
+        }
+      }
+    },
+    {
+      "id": "v3-editor",
+      "type": "code-editor",
+      "label": "IDE 自动巡航",
+      "durationFrames": 125,
+      "transition": "zoom",
+      "transitionFrames": 14,
+      "camera": "cinematic-pan",
+      "cameraShakeFrames": [
+        50
+      ],
+      "presenterMood": "真香预警",
+      "voiceover": "切到自动巡航模式，扫描线扫过漏洞行，自动换成校验补丁并跑绿测试套件。",
+      "props": {
+        "windowTitle": "Voxel IDE — token.ts",
+        "tabs": [
+          "token.ts",
+          "token.test.ts",
+          "CLAUDE.md"
+        ],
+        "activeTabIndex": 0,
+        "autopilotToggleFrame": 14,
+        "scanStartFrame": 18,
+        "patchFrame": 50,
+        "bugLineNo": 3,
+        "replacementLine": "  return jwt.verify(raw, SECRET);",
+        "codeLines": [
+          {
+            "lineNo": 1,
+            "text": "export function parseAuth(raw: string) {"
+          },
+          {
+            "lineNo": 2,
+            "text": "  if (!raw) throw new Error('401');"
+          },
+          {
+            "lineNo": 3,
+            "text": "  return jwt.decode(raw);",
+            "tone": "bug"
+          },
+          {
+            "lineNo": 4,
+            "text": "}"
+          },
+          {
+            "lineNo": 5,
+            "text": "// rule: enforce signature check",
+            "tone": "comment"
+          }
+        ],
+        "testCommand": "pnpm vitest run",
+        "testSuites": [
+          "signature.spec.ts",
+          "expiry.spec.ts",
+          "replay.spec.ts"
+        ],
+        "passBadge": "32/32 PASS · PR #109"
+      }
+    },
+    {
+      "id": "v4-circuit",
+      "type": "tool-circuit",
+      "label": "红石自愈链",
+      "durationFrames": 115,
+      "transition": "push",
+      "transitionFrames": 14,
+      "camera": "dolly-down",
+      "cameraShakeFrames": [
+        70,
+        94
+      ],
+      "presenterMood": "实测拆解",
+      "voiceover": "规矩焊死在仓库里，每次改完强制自跑单测，挂了也能自己修到全绿。",
+      "props": {
+        "title": "Skill 驱动自愈闭环",
+        "hubLabel": "Claude 主脑",
+        "nodes": [
+          {
+            "id": "vc1",
+            "tool": "Read: CLAUDE.md",
+            "target": "team rules loaded",
+            "icon": "alchemy_tome_enchanted",
+            "triggerFrame": 6,
+            "resolveFrame": 26,
+            "status": "ok",
+            "resultBadge": "已载入铁律",
+            "previewChips": [
+              "TS Strict",
+              "Verify JWT",
+              "Auto Vitest"
+            ]
+          },
+          {
+            "id": "vc2",
+            "tool": "Edit: token.ts",
+            "target": "jwt.verify patch",
+            "icon": "code",
+            "triggerFrame": 26,
+            "resolveFrame": 48,
+            "status": "ok",
+            "resultBadge": "补丁完成",
+            "previewDiff": [
+              "jwt.decode(raw)",
+              "jwt.verify(raw, KEY)"
+            ]
+          },
+          {
+            "id": "vc3",
+            "tool": "Vitest: auto-run",
+            "target": "32 auth specs",
+            "icon": "dev_terminal_window",
+            "triggerFrame": 48,
+            "resolveFrame": 70,
+            "status": "error-then-heal",
+            "healFrame": 94,
+            "errorBadge": "TIMEOUT · HEAL",
+            "resultBadge": "32/32 PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v5-bars",
+      "type": "measured-bars",
+      "label": "成绩结算",
+      "durationFrames": 110,
+      "transition": "scanline",
+      "transitionFrames": 18,
+      "camera": "pull-reveal",
+      "cameraShakeFrames": [
+        24
+      ],
+      "presenterMood": "真香预警",
+      "voiceover": "一次交付可用率直接从三成飙到九成以上。",
+      "props": {
+        "title": "一次交付可用率（示意）",
+        "subtitle": "Skill 装备 vs 手写提示词 vs 裸跑",
+        "unit": "%",
+        "maxValue": 100,
+        "highlightId": "skill",
+        "items": [
+          {
+            "id": "skill",
+            "label": "Skill + CLAUDE.md",
+            "sublabel": "推荐工作流",
+            "value": 93,
+            "tone": "emerald",
+            "icon": "badge_crown_royal"
+          },
+          {
+            "id": "prompt",
+            "label": "500 字小作文",
+            "sublabel": "易漏工程约束",
+            "value": 64,
+            "tone": "gold",
+            "icon": "web_quill_ink"
+          },
+          {
+            "id": "raw",
+            "label": "一句话裸跑",
+            "sublabel": "高频返工",
+            "value": 31,
+            "tone": "redstone",
+            "icon": "dev_bug_beetle"
+          }
+        ],
+        "footerStats": [
+          {
+            "value": "3.0×",
+            "label": "一次通关率"
+          },
+          {
+            "value": "0 次",
+            "label": "重复写提示词"
+          },
+          {
+            "value": "100%",
+            "label": "强制自跑单测"
+          }
+        ]
+      }
+    }
+  ]
+}

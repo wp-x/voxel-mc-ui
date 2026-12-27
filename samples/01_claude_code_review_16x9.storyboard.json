@@ -1,0 +1,409 @@
+{
+  "id": "claude-review",
+  "title": "实测 Claude Code：为什么它已经不是“聊天框”了？",
+  "description": "真实还原 Agent 接管工程的闭环操作：双窗口粘贴翻车 vs CLI 直连仓库 → 模拟终端敲命令流式查错改码 → 红石工具链报错自愈 → 模拟 IDE 扫描补丁跑单测 → 高危迁移人工审批 → 四路分身加固 → 同题横评对决。",
+  "aspectRatio": "16:9",
+  "theme": "dawn",
+  "fps": 30,
+  "backdrop": "voxel-grid",
+  "cameraMode": "world-3d",
+  "showSubtitles": false,
+  "watermark": {
+    "label": "灵感回路 · 深度实测",
+    "icon": "social_video_clapper"
+  },
+  "presenter": {
+    "enabled": false,
+    "mode": "avatar",
+    "name": "灵感回路",
+    "role": "AI 工具实测博主",
+    "avatarIcon": "avatar_scholar"
+  },
+  "scenes": [
+    {
+      "id": "s1-intro",
+      "type": "chapter-bumper",
+      "label": "开场钩子",
+      "durationFrames": 75,
+      "transition": "cut",
+      "camera": "impact-punch",
+      "cameraShakeFrames": [
+        12
+      ],
+      "presenterMood": "敲黑板",
+      "voiceover": "很多人问 Claude Code 到底强在哪？今天直接还原它接管真实项目的全过程。",
+      "props": {
+        "chapterNumber": "01",
+        "eyebrow": "CLAUDE CODE · 深度实测",
+        "title": "告别“复制粘贴”",
+        "subtitle": "真实终端与 IDE 情景还原",
+        "icon": "dev_ai_spark_core",
+        "steps": [
+          "双窗对比",
+          "终端实操",
+          "IDE 补丁",
+          "横评对决"
+        ],
+        "activeStepIndex": 0,
+        "rarity": "legendary",
+        "bumpFrame": 12
+      }
+    },
+    {
+      "id": "s2-sim",
+      "type": "workspace-simulation",
+      "label": "粘贴翻车vs直连",
+      "durationFrames": 115,
+      "transition": "push",
+      "transitionFrames": 14,
+      "camera": "cinematic-pan",
+      "cameraShakeFrames": [
+        28,
+        56
+      ],
+      "presenterMood": "翻车现场",
+      "voiceover": "别再把报错复制到网页聊天框再粘贴回来，真正的 Agent 是直接住进仓库和终端里。",
+      "props": {
+        "variant": "copy-paste-vs-agent",
+        "switchFrame": 56,
+        "targetFile": "src/payment/webhook.ts",
+        "resultBadge": "✓ 64/64 PASS"
+      }
+    },
+    {
+      "id": "s3-terminal",
+      "type": "terminal-session",
+      "label": "终端敲命令",
+      "durationFrames": 130,
+      "transition": "zoom",
+      "transitionFrames": 14,
+      "camera": "dolly-down",
+      "cameraShakeFrames": [
+        46
+      ],
+      "presenterMood": "实测拆解",
+      "voiceover": "直接打开终端敲一行 claude 指令，它会自己读源码、查库、出 diff 补丁。",
+      "props": {
+        "windowTitle": "zsh — ~/payment-service",
+        "shellBadge": "claude-code · TTY",
+        "cwd": "~/payment-service",
+        "gitBranch": "main",
+        "command": "claude \"fix duplicate webhook charge\"",
+        "typeStartFrame": 6,
+        "charsPerSec": 22,
+        "enterFrame": 46,
+        "entries": [
+          {
+            "appearFrame": 52,
+            "kind": "tool",
+            "label": "Read",
+            "text": "src/payment/webhook.ts",
+            "badge": "142 lines"
+          },
+          {
+            "appearFrame": 62,
+            "kind": "tool",
+            "label": "MCP",
+            "text": "postgres.query(duplicate_events)",
+            "badge": "12 hits"
+          },
+          {
+            "appearFrame": 74,
+            "kind": "diff-del",
+            "text": "await charge(orderId);",
+            "badge": "RACE"
+          },
+          {
+            "appearFrame": 84,
+            "kind": "diff-add",
+            "text": "await withIdempotentLock(orderId, charge);",
+            "badge": "LOCKED"
+          },
+          {
+            "appearFrame": 96,
+            "kind": "test-pass",
+            "text": "pnpm test · 64/64 PASS",
+            "badge": "1.8s"
+          }
+        ],
+        "summaryFooter": {
+          "appearFrame": 108,
+          "statusText": "✓ AUTO-FIXED & VERIFIED",
+          "metricText": "64/64 PASS · 1.8s"
+        }
+      }
+    },
+    {
+      "id": "s4-circuit",
+      "type": "tool-circuit",
+      "label": "工具自愈",
+      "durationFrames": 135,
+      "transition": "push",
+      "transitionFrames": 14,
+      "camera": "slow-push",
+      "presenterMood": "深度思考",
+      "voiceover": "第一次跑单测其实超时挂了，但它自己读完报错堆栈就把连接池修好重跑通过了。",
+      "props": {
+        "title": "工具链调度 · 报错自愈",
+        "hubLabel": "Claude 主脑",
+        "nodes": [
+          {
+            "id": "n1",
+            "tool": "Grep(src/payment)",
+            "target": "38 files scanned",
+            "icon": "search",
+            "triggerFrame": 6,
+            "resolveFrame": 24,
+            "status": "ok",
+            "resultBadge": "锁定竞态点"
+          },
+          {
+            "id": "n2",
+            "tool": "MCP: postgres",
+            "target": "SELECT dup_webhooks",
+            "icon": "dev_database_stack",
+            "triggerFrame": 24,
+            "resolveFrame": 44,
+            "status": "ok",
+            "resultBadge": "12 条重放"
+          },
+          {
+            "id": "n3",
+            "tool": "Edit: webhook.ts",
+            "target": "withIdempotentLock()",
+            "icon": "code",
+            "triggerFrame": 44,
+            "resolveFrame": 64,
+            "status": "ok",
+            "resultBadge": "补丁写入"
+          },
+          {
+            "id": "n4",
+            "tool": "Bash: pnpm test",
+            "target": "64 concurrent specs",
+            "icon": "dev_terminal_window",
+            "triggerFrame": 64,
+            "resolveFrame": 86,
+            "status": "error-then-heal",
+            "healFrame": 112,
+            "errorBadge": "TIMEOUT · AUTO-HEAL",
+            "resultBadge": "64/64 PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-editor",
+      "type": "code-editor",
+      "label": "IDE 补丁验证",
+      "durationFrames": 120,
+      "transition": "zoom",
+      "transitionFrames": 14,
+      "camera": "cinematic-pan",
+      "cameraShakeFrames": [
+        48
+      ],
+      "presenterMood": "实测拆解",
+      "voiceover": "回到编辑器视角，它扫完代码把红线直接替换成幂等锁补丁，并顺手跑绿底部单测。",
+      "props": {
+        "windowTitle": "Voxel IDE — src/payment/webhook.ts",
+        "tabs": [
+          "webhook.ts",
+          "webhook.test.ts",
+          "CLAUDE.md"
+        ],
+        "activeTabIndex": 0,
+        "autopilotToggleFrame": 14,
+        "scanStartFrame": 16,
+        "patchFrame": 48,
+        "bugLineNo": 4,
+        "replacementLine": "  await withIdempotentLock(id, () => charge(id));",
+        "codeLines": [
+          {
+            "lineNo": 1,
+            "text": "export async function handleWebhook(evt: Event) {"
+          },
+          {
+            "lineNo": 2,
+            "text": "  const { id } = evt.payload;"
+          },
+          {
+            "lineNo": 3,
+            "text": "  // ensure single charge per event",
+            "tone": "comment"
+          },
+          {
+            "lineNo": 4,
+            "text": "  await charge(id);",
+            "tone": "bug"
+          },
+          {
+            "lineNo": 5,
+            "text": "  await db.orders.markPaid(id);"
+          },
+          {
+            "lineNo": 6,
+            "text": "  return { ok: true };"
+          },
+          {
+            "lineNo": 7,
+            "text": "}"
+          }
+        ],
+        "testCommand": "pnpm test --run",
+        "testSuites": [
+          "idempotency.spec.ts",
+          "concurrency.spec.ts",
+          "regression.spec.ts"
+        ],
+        "passBadge": "64/64 PASS · PR READY"
+      }
+    },
+    {
+      "id": "s6-approval",
+      "type": "approval-gate",
+      "label": "人工审批",
+      "durationFrames": 95,
+      "transition": "push",
+      "transitionFrames": 14,
+      "camera": "impact-punch",
+      "cameraShakeFrames": [
+        44
+      ],
+      "presenterMood": "敲黑板",
+      "voiceover": "碰到改数据库结构这种高危动作，它会立刻刹停等我敲回车才执行。",
+      "props": {
+        "variant": "permission-card",
+        "title": "高风险迁移指令刹停确认",
+        "command": "psql $STAGE_DB -f migrations/004_add_idempotent_unique_idx.sql",
+        "riskLevel": "warning",
+        "options": [
+          "1. 放行本次",
+          "2. 会话允许",
+          "3. 拦截拒绝"
+        ],
+        "selectedOptionIndex": 0,
+        "decisionFrame": 44,
+        "decisionKey": "⏎ Enter"
+      }
+    },
+    {
+      "id": "s7-swarm",
+      "type": "subagent-chorus",
+      "label": "四路加固",
+      "durationFrames": 115,
+      "transition": "zoom",
+      "transitionFrames": 14,
+      "camera": "pull-reveal",
+      "presenterMood": "真香预警",
+      "voiceover": "收尾阶段拆出四个子 Agent 分头跑压测、审安全、写 PR，合出最终交付单。",
+      "props": {
+        "masterTask": "上线前四路分身并行加固",
+        "workers": [
+          {
+            "id": "w1",
+            "role": "后端工匠",
+            "avatarIcon": "avatar_knight",
+            "task": "幂等锁补丁",
+            "targetFile": "webhook.ts",
+            "completeFrame": 38,
+            "accent": "cyan"
+          },
+          {
+            "id": "w2",
+            "role": "测试守卫",
+            "avatarIcon": "avatar_mage",
+            "task": "并发压测用例",
+            "targetFile": "webhook.test.ts",
+            "completeFrame": 48,
+            "accent": "purple"
+          },
+          {
+            "id": "w3",
+            "role": "安全审计",
+            "avatarIcon": "avatar_alchemist",
+            "task": "SQL 注入扫描",
+            "targetFile": "migrations/*",
+            "completeFrame": 56,
+            "accent": "gold"
+          },
+          {
+            "id": "w4",
+            "role": "文档书记",
+            "avatarIcon": "avatar_scholar",
+            "task": "生成 PR 说明",
+            "targetFile": "PR #418",
+            "completeFrame": 64,
+            "accent": "green"
+          }
+        ],
+        "mergeFrame": 72,
+        "deliverable": {
+          "title": "PR #418 READY",
+          "subtitle": "从查库定位到压测全绿一次闭环",
+          "icon": "badge_trophy_gold",
+          "stats": [
+            {
+              "label": "总耗时",
+              "value": "4m 12s"
+            },
+            {
+              "label": "回归单测",
+              "value": "64/64"
+            },
+            {
+              "label": "人肉粘贴",
+              "value": "0 次"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s8-duel",
+      "type": "arena-duel",
+      "label": "同题横评",
+      "durationFrames": 120,
+      "transition": "scanline",
+      "transitionFrames": 18,
+      "camera": "slow-push",
+      "presenterMood": "真香预警",
+      "voiceover": "同一个棘手 Bug，以前人肉搬运近四十分钟，现在四分钟闭环。",
+      "props": {
+        "taskPrompt": "Fix duplicate webhook charge",
+        "durationUnit": "min",
+        "left": {
+          "name": "Claude Code CLI",
+          "badge": "AGENT LOOP",
+          "icon": "alchemy_tome_enchanted",
+          "finishFrame": 44,
+          "durationSec": 4.2,
+          "tokensUsed": 18400,
+          "maxTokensScale": 50000,
+          "steps": [
+            "CLI 直连仓库定位",
+            "单测报错自动自愈",
+            "64/64 一次全绿"
+          ],
+          "isWinner": true
+        },
+        "right": {
+          "name": "Web Chat Copy-Paste",
+          "badge": "MANUAL",
+          "icon": "dev_bug_beetle",
+          "finishFrame": 84,
+          "durationSec": 37.5,
+          "tokensUsed": 46200,
+          "maxTokensScale": 50000,
+          "steps": [
+            "复制报错 14 轮",
+            "漏看跨文件依赖",
+            "手动补测耗时久"
+          ]
+        },
+        "verdictFrame": 86,
+        "verdictBanner": "8.9× FASTER · -60% TOKENS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-lib/
+.DS_Store
+*.log
+.vite/
+out/
+.env
+.env.local
+.env.*.local
+samples/*.mp4
+remotion-studio/node_modules/
+public/sfx/
+public/voiceovers/*/*.wav
+public/voiceovers/.cache.json
