@@ -244,8 +244,8 @@ export const HeroStageSection: React.FC<HeroStageSectionProps> = ({ onNavigate }
         icon="hud_star"
         eyebrow="01 · HERO STAGE"
         title="全景交互舞台 — 可玩式 RPG 微型界面"
-        description="VoxelMC UI v3.0 全面升级为游戏、博客与官网全栈设计系统！串联顶部数值 HUD、四拍肩撞解锁标题栏、季节视窗、物理抛物线掉落卡、快捷栏、打字机对话框与 6 种成就 Toast；前往「博客、官网与首页样板」可即时切换日间羊皮纸与夜间秘境体验完整文章页、落地页与数字花园。"
-        badgeText="v3.0 · 87 COMPONENTS · 7 THEMES · 18 SFX"
+        description="VoxelMC UI v4.0 全栈体素设计系统与 3D 视频情景引擎！串联顶部数值 HUD、四拍肩撞解锁标题栏、季节视窗、物理抛物线掉落卡、快捷栏、打字机对话框与 6 种成就 Toast，内置 319 枚像素图标与 27 套 3×3 透明精灵图集。"
+        badgeText="v4.0 · 116 COMPONENTS · 319 ICONS · 27 ATLASES · 7 THEMES"
       />
 
       {/* 1. Live RpgTopHud */}
@@ -317,7 +317,7 @@ export const HeroStageSection: React.FC<HeroStageSectionProps> = ({ onNavigate }
             {
               icon: "block_diamond_ore",
               label: "内置图标",
-              value: "184 枚",
+              value: "319 枚",
               color: "#5AF0A4",
             },
             {

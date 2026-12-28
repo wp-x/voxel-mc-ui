@@ -24,12 +24,12 @@
 | `SoundChannel` | `"ui" \| "sfx"` | 双声道混音频道 |
 | `SoundOverride` | `string \| ((volume: number) => void)` | 自定义音频 URL 或引擎回调 |
 | `CustomTokenOverrides` | `Record<string, string \| undefined>` | 运行时 CSS 自定义属性覆写表 |
-| `BuiltInPngIconName` | 16 UI + 12 Scene + 12×9 主题图标联合类型 | 136 枚内置 `128×128` 位图图标名 |
+| `BuiltInPngIconName` | 16 UI + 12 Scene + 27×9 主题图标联合类型 | 271 枚内置 `128×128` 位图图标名 |
 | `BuiltInSvgIconName` | 16 基础 + 16 游戏 + 16 Web/开发 SVG 联合类型 | 48 枚内置矢量像素字形名 |
-| `BuiltInIconName` | `BuiltInPngIconName \| BuiltInSvgIconName` | 184 枚内置图标总集 |
-| `BuiltInSpriteAtlasId` | `"rpg" \| "craft" \| "alchemy" \| "blocks" \| "food" \| "world" \| "badges" \| "web" \| "dev" \| "site" \| "avatars" \| "social"` | 12 套 `384×384` `3×3` 透明精灵图集 |
+| `BuiltInIconName` | `BuiltInPngIconName \| BuiltInSvgIconName` | 319 枚内置图标总集 |
+| `BuiltInSpriteAtlasId` | 27 套 `3×3` 精灵图集联合类型（AI/开发栈/云原生/创作软件/芯片系统/引擎/科普/商业/视频/历史/游戏等） | 27 套 `384×384` `3×3` 透明精灵图集 |
 | `BuiltInIllustrationName` | `"hero_voxel_workshop" \| "banner_scholar_library" \| "banner_digital_garden" \| "banner_boss_sanctum" \| "emblem_guild_crest" \| "scene_empty_garden" \| "scene_404_lost_map" \| "scene_crafting_forge"` | 8 套高清像素插画 / 徽章 / 空状态场景 |
-| `IconCategoryId` | 15 大图标分类 ID | 配合 `MC_ICON_CATEGORIES` / `MC_ICON_META` 实现检索与筛选 |
+| `IconCategoryId` | 30 大图标分类 ID | 配合 `MC_ICON_CATEGORIES` / `MC_ICON_META` 实现检索与筛选 |
 | `CustomIconName` | `BuiltInIconName \| (string & {})` | 兼容内置自动补全 + 自定义键名 / URL |
 | `SurfaceMode` | `"standard" \| "hidden" \| "gilded" \| "emerald" \| "redstone"` | 面板材质模式 |
 | `SeasonalFrameTheme` | `"spring" \| "summer" \| "autumn" \| "winter" \| "vector"` | 四季石框主题 |

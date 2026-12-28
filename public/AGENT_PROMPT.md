@@ -15,7 +15,7 @@
    - 日间阅读/商业解说：`parchment`（羊皮纸）、`sandstone`（晴昼砂岩）
    - 夜间沉浸/硬核科技：`dawn`（通用晨光）、`hidden`（紫金秘境）、`spring`、`summer`、`autumn`
    - 深色代码/终端容器内必须显式使用亮色文字（如 `#F4F9F7` / `#6FF7B4` / `#FFE082`）。
-4. **内置资源**：184 枚像素图标（`<PixelIcon name="..." />`）、12 套 3×3 精灵图集（`PixelAtlasSprite`）、8 张场景插画（`PixelIllustration`）、18 种程序化音效（`playSound`）。
+4. **内置资源**：319 枚像素图标（`<PixelIcon name="..." />`，含 81 枚主流 AI/语言框架/云原生/创作软件/硬件/引擎官方像素徽标与 54 枚 AI 科普/硬件/商业/视频/历史/隐喻图标）、27 套 3×3 精灵图集（`PixelAtlasSprite`）、8 张场景插画（`PixelIllustration`）、18 种程序化音效（`playSound`）。
 
 ## 二、收到需求先自动路由到对应能力
 

@@ -13,7 +13,7 @@
 - **7 Biome Themes**:
   - Light (reading/editorial/explainers): `parchment`, `sandstone`
   - Dark (tech/gaming/science): `dawn`, `hidden`, `spring`, `summer`, `autumn`
-- **Built-in Assets**: 184 pixel icons (`PixelIcon`), 12× 3x3 transparent sprite atlases (`PixelAtlasSprite`), 8 high-res pixel illustrations (`PixelIllustration`), 18 deterministic procedural SFX cues (`soundEngine`), 4 stereo procedural BGM styles (`voxelBeatEngine`).
+- **Built-in Assets**: 319 pixel icons (`PixelIcon`: 271 PNG + 48 SVG, including 81 official pixelized brand emblems across AI models/tools/ecosystem/platforms, `dev_languages` [Python/TS/JS/Rust/Go/React/Next.js/Vue/Tailwind], `cloud_infra` [PostgreSQL/Kubernetes/Redis/Supabase/Vercel/Cloudflare/AWS/Linux/Node.js], `creator_apps` [Figma/Raycast/FFmpeg/Remotion/CapCut/Blender/OBS/Linear/Slack], `os_hardware` [NVIDIA/Apple/Windows/Android/Chrome/AMD/Intel/RaspberryPi/Tailscale], `oss_engines` [Vite/Vitest/Bun/Tauri/Electron/Godot/Unity/Unreal/OpenRouter], plus 54 AI concept / science / business / video / history / metaphor icons), 27× 3x3 transparent sprite atlases (`PixelAtlasSprite`), 8 high-res pixel illustrations (`PixelIllustration`), 18 deterministic procedural SFX cues (`soundEngine`), 4 stereo procedural BGM styles (`voxelBeatEngine`).
 
 ## 2. Package Entry Points
 - `voxel-mc-ui`: Full export (Core, Controls, Surfaces, HUD, Feedback, Combat/Game Systems, Web/Blog, Video Motion SDK).

@@ -19,6 +19,9 @@
   <a href="https://wp-x.github.io/voxel-mc-ui/#tokens">
     <img src="https://img.shields.io/badge/界面组件-116_个控件-6BFFEC?style=flat-square&labelColor=111C1E" alt="116 UI Components" />
   </a>
+  <a href="https://wp-x.github.io/voxel-mc-ui/#tokens">
+    <img src="https://img.shields.io/badge/像素图标-319_枚_·_27_套图集-FF9F5A?style=flat-square&labelColor=111C1E" alt="319 Pixel Icons" />
+  </a>
   <img src="https://img.shields.io/badge/依赖-只用_React-A978F8?style=flat-square&labelColor=111C1E" alt="React Only" />
   <a href="https://wp-x.github.io/voxel-mc-ui/llms.txt">
     <img src="https://img.shields.io/badge/AI_可用-llms.txt-4EE89B?style=flat-square&labelColor=111C1E" alt="llms.txt" />
@@ -121,7 +124,7 @@ https://github.com/user-attachments/assets/8d954324-0bb8-4200-a63c-9882795f40ed
       <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/blocks/block_crafting_table.png" width="26" align="absmiddle" alt="" />
       &nbsp;<strong>搭像素风网站、博客和小游戏界面</strong>
       <br/><br/>
-      包含 116 个做好的 React 组件、184 个像素图标和 7 套白天/黑夜配色。白天写博客有护眼的羊皮纸和砂岩配色，做游戏有能拖拽合并的背包、3×3 合成台和血条弹窗。只依赖 React，不拖其他组件库。
+      包含 116 个做好的 React 组件、319 个像素图标（含 81 枚官方原版像素化 AI/研发/云原生/创作/硬件品牌徽标）和 7 套白天/黑夜配色。白天写博客有护眼的羊皮纸和砂岩配色，做游戏有能拖拽合并的背包、3×3 合成台和血条弹窗。只依赖 React，不拖其他组件库。
     </td>
   </tr>
 </table>
@@ -169,7 +172,7 @@ flowchart LR
    - 日间阅读/商业解说：`parchment`（羊皮纸）、`sandstone`（晴昼砂岩）
    - 夜间沉浸/硬核科技：`dawn`（通用晨光）、`hidden`（紫金秘境）、`spring`、`summer`、`autumn`
    - 深色代码/终端容器内必须显式使用亮色文字（如 `#F4F9F7` / `#6FF7B4` / `#FFE082`）。
-4. **内置资源**：184 枚像素图标（`<PixelIcon name="..." />`）、12 套 3×3 精灵图集（`PixelAtlasSprite`）、8 张场景插画（`PixelIllustration`）、18 种程序化音效（`playSound`）。
+4. **内置资源**：319 枚像素图标（`<PixelIcon name="..." />`，含 81 枚主流 AI/语言/云原生/创作软件/硬件官方像素徽标与 54 枚 AI 科普/硬件/商业/视频/历史/隐喻图标）、27 套 3×3 精灵图集（`PixelAtlasSprite`）、8 张场景插画（`PixelIllustration`）、18 种程序化音效（`playSound`）。
 
 ## 二、收到需求先自动路由到对应能力
 
@@ -220,8 +223,42 @@ flowchart LR
 | ![日间羊皮纸博客文章页](https://wp-x.github.io/voxel-mc-ui/screenshots/02-blog-parchment.webp) | ![晴昼砂岩官网落地页](https://wp-x.github.io/voxel-mc-ui/screenshots/03-landing-sandstone.webp) |
 | **深色晨光：个人站与文章列表** | **游戏界面：3×3 合成台与拖拽背包** |
 | ![数字花园首页](https://wp-x.github.io/voxel-mc-ui/screenshots/04-digital-garden.webp) | ![RPG 合成台与背包](https://wp-x.github.io/voxel-mc-ui/screenshots/05-rpg-systems.webp) |
-| **184 个自带像素小图标** | **12 张透明九宫格精灵图集** |
-| ![184 枚像素图标中心](https://wp-x.github.io/voxel-mc-ui/screenshots/06-icon-center.webp) | ![12 套精灵图集](https://wp-x.github.io/voxel-mc-ui/screenshots/07-sprite-atlases.webp) |
+| **319 个自带像素小图标** | **27 张透明九宫格精灵图集** |
+| ![319 枚像素图标中心](https://wp-x.github.io/voxel-mc-ui/screenshots/06-icon-center.webp) | ![27 套精灵图集](https://wp-x.github.io/voxel-mc-ui/screenshots/07-sprite-atlases.webp) |
+
+### 🧩 319 枚同风格像素图标覆盖（含 81 枚官方原版像素化品牌徽标 + 54 枚科普/商业/隐喻图标）
+
+<div align="center">
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_models/ai_claude.png" width="38" alt="Claude" title="ai_claude" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_models/ai_deepseek.png" width="38" alt="DeepSeek" title="ai_deepseek" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_models/ai_openai.png" width="38" alt="OpenAI" title="ai_openai" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_models/ai_gemini.png" width="38" alt="Gemini" title="ai_gemini" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_models/ai_grok.png" width="38" alt="Grok" title="ai_grok" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_tools/tool_cursor.png" width="38" alt="Cursor" title="tool_cursor" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_tools/tool_vscode.png" width="38" alt="VS Code" title="tool_vscode" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_tools/tool_n8n.png" width="38" alt="n8n" title="tool_n8n" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_tools/tool_dify.png" width="38" alt="Dify" title="tool_dify" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/ai_tools/tool_ollama.png" width="38" alt="Ollama" title="tool_ollama" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/dev_languages/lang_python.png" width="38" alt="Python" title="lang_python" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/dev_languages/lang_react.png" width="38" alt="React" title="lang_react" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/dev_languages/lang_rust.png" width="38" alt="Rust" title="lang_rust" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/cloud_infra/infra_postgresql.png" width="38" alt="PostgreSQL" title="infra_postgresql" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/cloud_infra/infra_kubernetes.png" width="38" alt="Kubernetes" title="infra_kubernetes" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/creator_apps/app_figma.png" width="38" alt="Figma" title="app_figma" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/creator_apps/app_raycast.png" width="38" alt="Raycast" title="app_raycast" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/creator_apps/app_ffmpeg.png" width="38" alt="FFmpeg" title="app_ffmpeg" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/creator_apps/app_remotion.png" width="38" alt="Remotion" title="app_remotion" />
+  <img src="https://wp-x.github.io/voxel-mc-ui/assets/icons/os_hardware/hw_nvidia.png" width="38" alt="NVIDIA" title="hw_nvidia" />
+</div>
+
+<br/>
+
+| 图标大类 | 覆盖内容（均支持 `<PixelIcon name="..." />` 与 `<PixelAtlasSprite />`） |
+| :--- | :--- |
+| **AI 大模型 / 工具 / 生态 / 平台（36 枚）** | Claude、DeepSeek、OpenAI、Gemini、Grok、Qwen、Kimi、豆包、Meta、Cursor、VS Code、Copilot、Midjourney、Ollama、n8n、Dify、Hugging Face、ComfyUI、Perplexity、Coze、MCP、Obsidian、Notion、Docker、即梦、可灵、Claude Code、智谱、MiniMax、GitHub、Manus、Windsurf、Suno、Runway、Vidu、LangChain |
+| **开发栈 / 云原生 / 创作软件 / 硬件 / 引擎（45 枚）** | Python、TypeScript、JavaScript、Rust、Go、React、Next.js、Vue、Tailwind、PostgreSQL、Kubernetes、Redis、Supabase、Vercel、Cloudflare、AWS、Linux、Node.js、Figma、Raycast、FFmpeg、Remotion、剪映 CapCut、Blender、OBS、Linear、Slack、NVIDIA、Apple、Windows、Android、Chrome、AMD、Intel、Raspberry Pi、Tailscale、Vite、Vitest、Bun、Tauri、Electron、Godot、Unity、Unreal Engine、OpenRouter |
+| **AI 科普 / 硬核工程 / 商业 / 视频 / 历史 / 隐喻（54 枚）** | 神经网络、GPU 算力卡、显存墙 VRAM、Token、向量空间、Agent 脑、MCP 插槽、上下文窗口、硅晶圆、量子原子、损耗漏斗、示波器、增长飞轮、护城河城堡、K 线、卷宗与红蜡印章、播音麦、A/B 对比滑块、DNA 双螺旋、冰山模型、多米诺连锁、RAG 提纯滤网等 |
+| **经典 RPG / 博客 / 头像 / 矢量字形（184 枚）** | 武器防具、锻造矿物、炼金魔法、体素方块、食物、探索营地、勋章 Buff、博客出版、官网 SaaS、角色头像、社交创作、场景图块与 48 枚 SVG 像素字形 |
 
 ---
 

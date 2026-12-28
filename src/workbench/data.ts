@@ -321,7 +321,7 @@ export const SAMPLE_INVENTORY_ITEMS: Array<InventoryItem | null> = [
     icon: "block_chest_wood",
     rarity: "common",
     category: "资源包",
-    description: "内含 136 枚 PNG 图标、48 枚 SVG 字形与 12 套 3×3 精灵图集。",
+    description: "内含 271 枚 PNG 图标、48 枚 SVG 字形与 27 套 3×3 精灵图集。",
     quantity: 16,
   },
   {

@@ -37,7 +37,7 @@ export const PRESET_CLAUDE_CODE_REVIEW: VoxelVideoStoryboard = {
         eyebrow: "CLAUDE CODE · 深度实测",
         title: "告别“复制粘贴”",
         subtitle: "真实终端与 IDE 情景还原",
-        icon: "dev_ai_spark_core",
+        icon: "ai_claude",
         steps: ["双窗对比", "终端实操", "IDE 补丁", "横评对决"],
         activeStepIndex: 0,
         rarity: "legendary",
@@ -124,7 +124,7 @@ export const PRESET_CLAUDE_CODE_REVIEW: VoxelVideoStoryboard = {
             id: "n2",
             tool: "MCP: postgres",
             target: "SELECT dup_webhooks",
-            icon: "dev_database_stack",
+            icon: "eco_mcp",
             triggerFrame: 24,
             resolveFrame: 44,
             status: "ok",
@@ -258,7 +258,7 @@ export const PRESET_CLAUDE_CODE_REVIEW: VoxelVideoStoryboard = {
         left: {
           name: "Claude Code CLI",
           badge: "AGENT LOOP",
-          icon: "alchemy_tome_enchanted",
+          icon: "eco_claudecode",
           finishFrame: 44,
           durationSec: 4.2,
           tokensUsed: 18400,
@@ -269,7 +269,7 @@ export const PRESET_CLAUDE_CODE_REVIEW: VoxelVideoStoryboard = {
         right: {
           name: "Web Chat Copy-Paste",
           badge: "MANUAL",
-          icon: "dev_bug_beetle",
+          icon: "vid_bomb_pitfall",
           finishFrame: 84,
           durationSec: 37.5,
           tokensUsed: 46200,
@@ -309,7 +309,7 @@ export const PRESET_MODEL_ARENA_BENCHMARK: VoxelVideoStoryboard = {
         eyebrow: "HEAD-TO-HEAD BENCHMARK",
         title: "加了规范 Skill，差距有多大？",
         subtitle: "同题实测 · 耗时、Token 消耗与一次通过率全透明",
-        icon: "sword",
+        icon: "vid_ab_slider",
         steps: ["同题竞速", "前后擦除", "成绩结算"],
         activeStepIndex: 0,
         rarity: "hidden",
@@ -328,7 +328,7 @@ export const PRESET_MODEL_ARENA_BENCHMARK: VoxelVideoStoryboard = {
         left: {
           name: "Claude + 规范 Skill",
           badge: "STRUCTURED ROUTE",
-          icon: "alchemy_tome_enchanted",
+          icon: "ai_claude",
           finishFrame: 48,
           durationSec: 19.4,
           tokensUsed: 6200,
@@ -382,9 +382,9 @@ export const PRESET_MODEL_ARENA_BENCHMARK: VoxelVideoStoryboard = {
         maxValue: 100,
         highlightId: "skill-v4",
         items: [
-          { id: "skill-v4", label: "规范 Skill + v4 母版", sublabel: "推荐方案", value: 94, tone: "emerald", icon: "badge_crown_royal" },
-          { id: "tmpl", label: "手写组件模板", sublabel: "无目录约束", value: 68, tone: "gold", icon: "block_crafting_table" },
-          { id: "raw", label: "纯口播转文字动效", sublabel: "易爆框", value: 38, tone: "redstone", icon: "dev_bug_beetle" },
+          { id: "skill-v4", label: "规范 Skill + v4 母版", sublabel: "推荐方案", value: 94, tone: "emerald", icon: "ai_claude" },
+          { id: "tmpl", label: "手写组件模板", sublabel: "无目录约束", value: 68, tone: "gold", icon: "tool_vscode" },
+          { id: "raw", label: "纯口播转文字动效", sublabel: "易爆框", value: 38, tone: "redstone", icon: "vid_bomb_pitfall" },
         ],
       },
     },
@@ -616,7 +616,7 @@ export const PRESET_MORPH_HAMMER_SHORT: VoxelVideoStoryboard = {
         kind: "skill-rack",
         label: "SKILL RACK ➔ TTY",
         accentColor: "#FFD54F",
-        icons: ["map_scroll", "alchemy_tome_enchanted", "dev_puzzle_plugin", "badge_trophy_gold"],
+        icons: ["ai_claude", "eco_mcp", "concept_mcp_plug", "vid_checklist_board"],
       },
       props: {
         variant: "essay-vs-skill",
@@ -843,7 +843,7 @@ export const PRESET_MORPH_HAMMER_REVIEW: VoxelVideoStoryboard = {
         kind: "skill-rack",
         label: "SKILL RACK ➔ TTY",
         accentColor: "#FFD54F",
-        icons: ["map_scroll", "alchemy_tome_enchanted", "dev_puzzle_plugin", "badge_trophy_gold"],
+        icons: ["ai_claude", "eco_mcp", "concept_mcp_plug", "vid_checklist_board"],
       },
       props: {
         variant: "essay-vs-skill",
@@ -1062,7 +1062,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
   backdrop: "obsidian",
   cameraMode: "morph-hammer",
   showSubtitles: true,
-  watermark: { label: "硬核科普 · 算力解剖", icon: "dev_cpu_chip" },
+  watermark: { label: "硬核科普 · 算力解剖", icon: "concept_gpu_card" },
   presenter: {
     enabled: true,
     mode: "avatar",
@@ -1083,7 +1083,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
         kind: "energy-bar",
         label: "算力损耗追踪",
         accentColor: "#FFD54F",
-        icons: ["craft_redstone_dust"],
+        icons: ["sci_energy_funnel"],
       },
       props: {
         title: "GPU 推理四层架构解剖",
@@ -1096,7 +1096,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             label: "Prompt 输入层",
             spec: "分词路由与请求批处理入口",
             metric: "L1 · INTAKE",
-            icon: "dev_terminal_window",
+            icon: "concept_token_cubes",
             tone: "diamond",
           },
           {
@@ -1104,7 +1104,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             label: "KV Cache 显存层",
             spec: "长上下文历史注意力键值缓存",
             metric: "L2 · CONTEXT",
-            icon: "dev_database_stack",
+            icon: "concept_context_window",
             tone: "amethyst",
           },
           {
@@ -1112,7 +1112,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             label: "Tensor Core 计算层",
             spec: "FP16 / FP8 矩阵乘加核心阵",
             metric: "L3 · 1000 TFLOPS",
-            icon: "dev_cpu_chip",
+            icon: "concept_gpu_card",
             tone: "emerald",
           },
           {
@@ -1120,7 +1120,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             label: "HBM 高带宽显存墙",
             spec: "权重高频搬运带宽成为头号瓶颈",
             metric: "L4 · 显存墙",
-            icon: "block_furnace_lit",
+            icon: "concept_vram_wall",
             tone: "redstone",
             highlight: true,
           },
@@ -1140,7 +1140,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
         kind: "gear-core",
         label: "优化加速飞轮",
         accentColor: "#4EE89B",
-        icons: ["dev_ai_spark_core"],
+        icons: ["biz_flywheel"],
       },
       props: {
         title: "理论峰值 → 真实有效吞吐损耗",
@@ -1152,7 +1152,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             label: "理论峰值算力",
             value: 100,
             displayValue: "100%",
-            icon: "site_bolt_fast",
+            icon: "concept_gpu_card",
             tone: "diamond",
           },
           {
@@ -1161,7 +1161,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             value: 62,
             displayValue: "62%",
             lossLabel: "-38% HBM 显存带宽空转",
-            icon: "dev_cpu_chip",
+            icon: "concept_vram_wall",
             tone: "emerald",
           },
           {
@@ -1170,7 +1170,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             value: 34,
             displayValue: "34%",
             lossLabel: "-28% 连续显存预留浪费",
-            icon: "dev_database_stack",
+            icon: "concept_context_window",
             tone: "gold",
           },
           {
@@ -1179,7 +1179,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             value: 18,
             displayValue: "18%",
             lossLabel: "-16% 小批串行调度空洞",
-            icon: "craft_redstone_dust",
+            icon: "sci_energy_funnel",
             tone: "redstone",
           },
         ],
@@ -1207,7 +1207,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
         subtitle: "四大工程杠杆如何撬动算力成本腰斩",
         coreTitle: "单卡吞吐",
         coreMetric: "3.6×",
-        coreIcon: "dev_ai_spark_core",
+        coreIcon: "biz_flywheel",
         loopBadge: "算力复利闭环 · 单价腰斩",
         nodes: [
           {
@@ -1215,7 +1215,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             step: "01",
             label: "KV Cache 复用",
             detail: "分页管理消除显存碎片，并发容量翻倍",
-            icon: "dev_database_stack",
+            icon: "concept_context_window",
             tone: "diamond",
           },
           {
@@ -1223,7 +1223,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             step: "02",
             label: "批处理吞吐拉升",
             detail: "动态合批把 Tensor Core 计算阵彻底喂满",
-            icon: "site_bolt_fast",
+            icon: "concept_gpu_card",
             tone: "gold",
           },
           {
@@ -1231,7 +1231,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             step: "03",
             label: "量化降显存",
             detail: "INT8 / FP4 权重减半，直接击穿显存带宽墙",
-            icon: "dev_cpu_chip",
+            icon: "concept_model_weights",
             tone: "emerald",
           },
           {
@@ -1239,7 +1239,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             step: "04",
             label: "成本腰斩促爆发",
             detail: "单 Token 推理价暴跌，反向拉动全场景调用量",
-            icon: "site_chart_growth",
+            icon: "concept_token_cubes",
             tone: "amethyst",
           },
         ],
@@ -1281,7 +1281,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "显存墙卡死",
             x: 26,
             y: 26,
-            icon: "dev_bug_beetle",
+            icon: "concept_vram_wall",
             tone: "redstone",
           },
           {
@@ -1290,7 +1290,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "吞吐翻倍",
             x: 66,
             y: 44,
-            icon: "craft_anvil_iron",
+            icon: "concept_model_weights",
             tone: "gold",
           },
           {
@@ -1299,7 +1299,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "满血方案",
             x: 80,
             y: 80,
-            icon: "badge_crown_royal",
+            icon: "sci_wafer_die",
             tone: "emerald",
             winner: true,
           },
@@ -1331,7 +1331,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "满血推理栈",
             value: 94,
             tone: "emerald",
-            icon: "badge_crown_royal",
+            icon: "sci_wafer_die",
             highlight: true,
           },
           {
@@ -1340,7 +1340,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "带宽减半",
             value: 72,
             tone: "diamond",
-            icon: "dev_cpu_chip",
+            icon: "concept_model_weights",
           },
           {
             id: "fp16",
@@ -1348,7 +1348,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "显存墙受限",
             value: 48,
             tone: "gold",
-            icon: "block_stone_brick",
+            icon: "concept_vram_wall",
           },
           {
             id: "serial",
@@ -1356,7 +1356,7 @@ export const PRESET_SCIENCE_EXPLAINER_16X9: VoxelVideoStoryboard = {
             sublabel: "空转损耗高",
             value: 26,
             tone: "redstone",
-            icon: "dev_bug_beetle",
+            icon: "sci_energy_funnel",
           },
         ],
         highlights: [
@@ -1383,7 +1383,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
   backdrop: "voxel-grid",
   cameraMode: "world-3d",
   showSubtitles: true,
-  watermark: { label: "商业档案 · 护城河拆解", icon: "world_compass_gold" },
+  watermark: { label: "商业档案 · 护城河拆解", icon: "biz_moat_castle" },
   presenter: {
     enabled: true,
     mode: "avatar",
@@ -1406,7 +1406,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
         subject: {
           name: "头部生态平台",
           role: "双边网络 · 履约与生态底座",
-          avatarIcon: "badge_crown_royal",
+          avatarIcon: "biz_moat_castle",
           tags: [
             { label: "三年留存", value: "88%", tone: "emerald" },
             { label: "边际履约", value: "-64%", tone: "gold" },
@@ -1462,7 +1462,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             headline: "高频刚需破局",
             detail: "避开巨头正面战场，用极简入口拿下首批种子用户",
             metric: "100万种子",
-            icon: "world_torch_flame",
+            icon: "hist_lighthouse",
             tone: "gold",
           },
           {
@@ -1471,7 +1471,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             headline: "重投履约基建",
             detail: "自建仓配与结算闭环，体验与成本甩开跟风者",
             metric: "成本 -42%",
-            icon: "craft_anvil_iron",
+            icon: "biz_pyramid_tier",
             tone: "diamond",
           },
           {
@@ -1480,7 +1480,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             headline: "全面生态开放",
             detail: "开放接口与插件市场，万级开发者与商家加速涌入",
             metric: "规模 3.8×",
-            icon: "dev_rocket_launch",
+            icon: "hist_monument_arch",
             tone: "emerald",
             turningPoint: true,
           },
@@ -1490,7 +1490,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             headline: "护城河终局稳态",
             detail: "跨品类复利反哺，进入低获客、高留存垄断周期",
             metric: "88% 留存",
-            icon: "badge_crown_royal",
+            icon: "biz_moat_castle",
             tone: "amethyst",
           },
         ],
@@ -1566,7 +1566,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
         subtitle: "四大正反馈齿轮如何让对手越来越难追赶",
         coreTitle: "复利飞轮",
         coreMetric: "4.2×",
-        coreIcon: "craft_emerald_gem",
+        coreIcon: "biz_flywheel",
         loopBadge: "双边正反馈 · 护城河持续加宽",
         nodes: [
           {
@@ -1628,7 +1628,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             sublabel: "网络效应锁定",
             value: 88,
             tone: "emerald",
-            icon: "badge_crown_royal",
+            icon: "biz_moat_castle",
             highlight: true,
           },
           {
@@ -1637,7 +1637,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             sublabel: "工作流粘性",
             value: 61,
             tone: "diamond",
-            icon: "site_gear_settings",
+            icon: "biz_candlestick",
           },
           {
             id: "subsidy",
@@ -1645,7 +1645,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             sublabel: "停补即掉队",
             value: 39,
             tone: "gold",
-            icon: "hud_coin",
+            icon: "biz_money_vault",
           },
           {
             id: "ad-burn",
@@ -1653,7 +1653,7 @@ export const PRESET_BUSINESS_COMMENTARY_16X9: VoxelVideoStoryboard = {
             sublabel: "获客贵留存低",
             value: 19,
             tone: "redstone",
-            icon: "web_megaphone_news",
+            icon: "vid_bomb_pitfall",
           },
         ],
         highlights: [
@@ -1702,7 +1702,7 @@ export const PRESET_EXPLAINER_SHORT_9X16: VoxelVideoStoryboard = {
         label: "拆透底层结构",
         codeText: "CASE #301 · SEALED",
         accentColor: "#FFD54F",
-        icons: ["site_shield_verified"],
+        icons: ["biz_wax_seal"],
       },
       props: {
         caseCode: "CASE #301",
@@ -1710,7 +1710,7 @@ export const PRESET_EXPLAINER_SHORT_9X16: VoxelVideoStoryboard = {
         subject: {
           name: "复利型标杆产品",
           role: "高留存 · 自传播增长模型",
-          avatarIcon: "badge_crown_royal",
+          avatarIcon: "biz_dossier_folder",
           tags: [
             { label: "自然增长", value: "74%", tone: "emerald" },
             { label: "长期留存", value: "93%", tone: "gold" },
@@ -1815,7 +1815,7 @@ export const PRESET_EXPLAINER_SHORT_9X16: VoxelVideoStoryboard = {
         subtitle: "为什么越滚越快、对手越追越远？",
         coreTitle: "复合增长",
         coreMetric: "3.9×",
-        coreIcon: "dev_ai_spark_core",
+        coreIcon: "biz_flywheel",
         loopBadge: "正向自增长 · 越滚越强",
         nodes: [
           {
@@ -1927,7 +1927,7 @@ export const PRESET_EXPLAINER_SHORT_9X16: VoxelVideoStoryboard = {
             sublabel: "资产 + 裂变闭环",
             value: 93,
             tone: "emerald",
-            icon: "badge_crown_royal",
+            icon: "biz_flywheel",
             highlight: true,
           },
           {

@@ -173,6 +173,267 @@ SHEET_ICON_MAP: Dict[str, List[str]] = {
         "social_link_chain",
         "social_compass_star",
     ],
+    # v4.1 — 9 new high-craft i2i Flash 3x3 sprite sheets (81 icons)
+    "ai_models": [
+        "ai_claude",
+        "ai_deepseek",
+        "ai_openai",
+        "ai_gemini",
+        "ai_grok",
+        "ai_qwen",
+        "ai_kimi",
+        "ai_doubao",
+        "ai_meta",
+    ],
+    "ai_tools": [
+        "tool_cursor",
+        "tool_copilot",
+        "tool_midjourney",
+        "tool_vscode",
+        "tool_ollama",
+        "tool_n8n",
+        "tool_dify",
+        "tool_huggingface",
+        "tool_comfyui",
+    ],
+    "ai_ecosystem": [
+        "eco_perplexity",
+        "eco_coze",
+        "eco_mcp",
+        "eco_obsidian",
+        "eco_notion",
+        "eco_docker",
+        "eco_jimeng",
+        "eco_kling",
+        "eco_claudecode",
+    ],
+    "ai_platforms": [
+        "plat_zhipu",
+        "plat_minimax",
+        "plat_github",
+        "plat_manus",
+        "plat_windsurf",
+        "plat_suno",
+        "plat_runway",
+        "plat_vidu",
+        "plat_langchain",
+    ],
+    "ai_concepts": [
+        "concept_neural_net",
+        "concept_gpu_card",
+        "concept_vram_wall",
+        "concept_token_cubes",
+        "concept_vector_space",
+        "concept_agent_brain",
+        "concept_mcp_plug",
+        "concept_context_window",
+        "concept_model_weights",
+    ],
+    "science_tech": [
+        "sci_wafer_die",
+        "sci_atom_quantum",
+        "sci_energy_funnel",
+        "sci_cooling_fan",
+        "sci_fiber_optic",
+        "sci_oscilloscope",
+        "sci_prism_light",
+        "sci_microscope",
+        "sci_battery_cell",
+    ],
+    "business_insight": [
+        "biz_flywheel",
+        "biz_moat_castle",
+        "biz_candlestick",
+        "biz_balance_scale",
+        "biz_dossier_folder",
+        "biz_wax_seal",
+        "biz_magnifier_clue",
+        "biz_pyramid_tier",
+        "biz_money_vault",
+    ],
+    "creator_video": [
+        "vid_microphone",
+        "vid_timeline_cut",
+        "vid_ab_slider",
+        "vid_alert_siren",
+        "vid_target_bullseye",
+        "vid_mindmap_tree",
+        "vid_stopwatch",
+        "vid_checklist_board",
+        "vid_bomb_pitfall",
+    ],
+    "history_world": [
+        "hist_pillar_temple",
+        "hist_ancient_scroll",
+        "hist_pocket_watch",
+        "hist_chess_king",
+        "hist_sailing_ship",
+        "hist_lighthouse",
+        "hist_chronicle_book",
+        "hist_monument_arch",
+        "hist_bridge_link",
+    ],
+    # v4.2 — 6 additional gap-filling i2i Flash 3x3 sprite sheets (54 icons)
+    "dev_languages": [
+        "lang_python",
+        "lang_typescript",
+        "lang_javascript",
+        "lang_rust",
+        "lang_go",
+        "lang_react",
+        "lang_nextjs",
+        "lang_vue",
+        "lang_tailwind",
+    ],
+    "cloud_infra": [
+        "infra_postgresql",
+        "infra_kubernetes",
+        "infra_redis",
+        "infra_supabase",
+        "infra_vercel",
+        "infra_cloudflare",
+        "infra_aws",
+        "infra_linux",
+        "infra_nodejs",
+    ],
+    "creator_apps": [
+        "app_figma",
+        "app_raycast",
+        "app_ffmpeg",
+        "app_remotion",
+        "app_capcut",
+        "app_blender",
+        "app_obs",
+        "app_linear",
+        "app_slack",
+    ],
+    "os_hardware": [
+        "hw_nvidia",
+        "hw_apple",
+        "hw_windows",
+        "hw_android",
+        "hw_chrome",
+        "hw_amd",
+        "hw_intel",
+        "hw_raspberrypi",
+        "hw_tailscale",
+    ],
+    "oss_engines": [
+        "oss_vite",
+        "oss_vitest",
+        "oss_bun",
+        "oss_tauri",
+        "oss_electron",
+        "oss_godot",
+        "oss_unity",
+        "oss_unreal",
+        "oss_openrouter",
+    ],
+    "explainer_metaphors": [
+        "exp_dna_helix",
+        "exp_planet_ring",
+        "exp_robot_arm",
+        "exp_firewall_shield",
+        "exp_magnet_growth",
+        "exp_iceberg_depth",
+        "exp_domino_chain",
+        "exp_filter_sieve",
+        "exp_trophy_podium",
+    ],
+}
+
+PRESERVE_WHITE_ICONS = {
+    "avatar_owl",
+    "food_cake_berry",
+    "ai_deepseek",
+    "tool_ollama",
+    "tool_midjourney",
+    "eco_notion",
+    "eco_claudecode",
+    "plat_github",
+    "plat_manus",
+    "concept_vector_space",
+    "sci_prism_light",
+    "vid_target_bullseye",
+    "vid_stopwatch",
+    "vid_checklist_board",
+    "hist_pillar_temple",
+    "hist_pocket_watch",
+    "hist_chess_king",
+    "hist_lighthouse",
+    "hist_chronicle_book",
+    # v4.2 white/cream-body protection
+    "lang_python",
+    "lang_typescript",
+    "lang_go",
+    "lang_nextjs",
+    "infra_postgresql",
+    "infra_kubernetes",
+    "infra_redis",
+    "infra_cloudflare",
+    "infra_aws",
+    "infra_linux",
+    "app_remotion",
+    "app_obs",
+    "hw_nvidia",
+    "hw_apple",
+    "hw_chrome",
+    "oss_bun",
+    "oss_godot",
+    "oss_unreal",
+    "exp_iceberg_depth",
+    "exp_domino_chain",
+}
+
+KEEP_DISCONNECTED_PARTS_ICONS = {
+    "ai_qwen",
+    "ai_kimi",
+    "tool_dify",
+    "plat_zhipu",
+    "plat_minimax",
+    "plat_langchain",
+    "sci_fiber_optic",
+    "vid_alert_siren",
+    "vid_bomb_pitfall",
+    "hist_lighthouse",
+    # v4.2 multi-part protection
+    "lang_tailwind",
+    "infra_aws",
+    "app_raycast",
+    "app_linear",
+    "app_slack",
+    "hw_windows",
+    "hw_amd",
+    "hw_intel",
+    "hw_tailscale",
+    "oss_vitest",
+    "oss_tauri",
+    "oss_electron",
+    "oss_unity",
+    "exp_planet_ring",
+    "exp_magnet_growth",
+    "exp_domino_chain",
+    "exp_filter_sieve",
+}
+
+FORCE_HOLE_KNOCKOUT_ICONS = {
+    "ai_doubao",
+    "ai_meta",
+    "tool_n8n",
+    "eco_kling",
+    "concept_neural_net",
+    "biz_balance_scale",
+    "hist_bridge_link",
+    # v4.2 enclosed transparent holes
+    "lang_rust",
+    "lang_react",
+    "app_capcut",
+    "app_blender",
+    "hw_tailscale",
+    "oss_electron",
+    "oss_openrouter",
+    "exp_dna_helix",
+    "exp_planet_ring",
 }
 
 STRUCTURE_8 = np.ones((3, 3), dtype=bool)
@@ -270,6 +531,8 @@ def matte_white_background(
     is_vignette: bool = False,
     allow_hole_knockout: bool = True,
     four_connected: bool = False,
+    prune_specks: bool = True,
+    force_hole_knockout: bool = False,
 ) -> Tuple[np.ndarray, Dict[str, float]]:
     """Remove exterior white background via 8-connected flood-fill, knock out
     enclosed white holes surrounded by dark outline, prune corner specks, and
@@ -293,13 +556,16 @@ def matte_white_background(
 
     ext_bg = np.isin(labeled_bg, list(border_labels)) if border_labels else np.zeros((h, w), dtype=bool)
 
-    # Enclosed white-hole knockout (mug handles, rings, bowstring gaps, chain links)
+    # Enclosed white-hole knockout (mug handles, rings, bowstring gaps, chain links, colored logo loops)
     luma = 0.299 * f_rgb[:, :, 0] + 0.587 * f_rgb[:, :, 1] + 0.114 * f_rgb[:, :, 2]
     dark_outline = luma < 105.0
-    pure_white_interior = (~ext_bg) & (max_diff < 16.0) & (min_rgb > 234.0)
+    if force_hole_knockout:
+        pure_white_interior = (~ext_bg) & (max_diff < 26.0) & (min_rgb > 224.0)
+    else:
+        pure_white_interior = (~ext_bg) & (max_diff < 16.0) & (min_rgb > 234.0)
     hole_labels, num_holes = ndimage.label(pure_white_interior, structure=STRUCTURE_8)
     knocked_holes = 0
-    min_hole_area = 90 if is_vignette else 42
+    min_hole_area = 90 if is_vignette else (18 if force_hole_knockout else 42)
     if num_holes > 0 and not is_vignette and allow_hole_knockout:
         counts = np.bincount(hole_labels.ravel())
         for lbl in range(1, num_holes + 1):
@@ -307,6 +573,10 @@ def matte_white_background(
             if area < min_hole_area:
                 continue
             comp = hole_labels == lbl
+            if force_hole_knockout:
+                ext_bg |= comp
+                knocked_holes += 1
+                continue
             ring = ndimage.binary_dilation(comp, iterations=2) & (~comp)
             ring_total = int(ring.sum())
             if ring_total == 0:
@@ -321,7 +591,7 @@ def matte_white_background(
 
     # Prune tiny disconnected corner specks far from the main sprite mass
     fg_labeled, num_fg = ndimage.label(fg_mask, structure=STRUCTURE_8)
-    if num_fg > 1:
+    if prune_specks and num_fg > 1:
         fg_counts = np.bincount(fg_labeled.ravel())
         fg_counts[0] = 0
         main_lbl = int(np.argmax(fg_counts))
@@ -590,12 +860,16 @@ def main() -> None:
                 rgba[:, :, 3] = np.where(main_mask, 255, 0).astype(np.uint8)
                 st = {"fg_ratio": float(main_mask.mean()), "holes_knocked": 0.0}
             else:
-                preserve_white = name in {"avatar_owl", "food_cake_berry"}
+                preserve_white = name in PRESERVE_WHITE_ICONS
+                keep_parts = name in KEEP_DISCONNECTED_PARTS_ICONS
+                force_holes = name in FORCE_HOLE_KNOCKOUT_ICONS
                 rgba, st = matte_white_background(
                     cell_rgb,
                     is_vignette=False,
                     allow_hole_knockout=not preserve_white,
                     four_connected=preserve_white,
+                    prune_specks=not keep_parts,
+                    force_hole_knockout=force_holes,
                 )
             tile = premultiplied_resize_center(rgba, canvas_size=128, max_span=112)
             out_file = cat_dir / f"{name}.png"
@@ -634,9 +908,15 @@ def main() -> None:
     if all(n in icon_paths for c in all_cats[:6] for n in SHEET_ICON_MAP[c]):
         render_icon_qa_sheet(all_cats[:6], icon_paths, qa_dir / "qa_icons_sheet_1.png")
         print(f"[QA] Wrote {qa_dir / 'qa_icons_sheet_1.png'}")
-    if all(n in icon_paths for c in all_cats[6:] for n in SHEET_ICON_MAP[c]):
-        render_icon_qa_sheet(all_cats[6:], icon_paths, qa_dir / "qa_icons_sheet_2.png")
+    if all(n in icon_paths for c in all_cats[6:12] for n in SHEET_ICON_MAP[c]):
+        render_icon_qa_sheet(all_cats[6:12], icon_paths, qa_dir / "qa_icons_sheet_2.png")
         print(f"[QA] Wrote {qa_dir / 'qa_icons_sheet_2.png'}")
+    if len(all_cats) > 12 and all(n in icon_paths for c in all_cats[12:21] for n in SHEET_ICON_MAP[c]):
+        render_icon_qa_sheet(all_cats[12:21], icon_paths, qa_dir / "qa_icons_v41_new.png")
+        print(f"[QA] Wrote {qa_dir / 'qa_icons_v41_new.png'}")
+    if len(all_cats) > 21 and all(n in icon_paths for c in all_cats[21:] for n in SHEET_ICON_MAP[c]):
+        render_icon_qa_sheet(all_cats[21:], icon_paths, qa_dir / "qa_icons_v42_new.png")
+        print(f"[QA] Wrote {qa_dir / 'qa_icons_v42_new.png'}")
     if banner_paths and vignette_paths:
         render_illustrations_qa_sheet(banner_paths, vignette_paths, qa_dir / "qa_illustrations.png")
         print(f"[QA] Wrote {qa_dir / 'qa_illustrations.png'}")

@@ -5,7 +5,7 @@ description: 将 AI/Agent 评测、硬核科普、历史人物解说或商业财
 
 # VoxelMC 全领域视频情景导演 Skill（21 套母版）
 
-使用 **VoxelMC UI v4.0** 原生体素美学（五材边框、7 套日夜主题、184+ 像素图标、确定性离线程序音效与双 3D 导演引擎），把 **AI/Agent 评测、硬核科普、历史/事件/人物解说、商业财经系统论** 口播稿编译为**“盖住字幕也能看懂因果与机制”**的象形化演示视频。
+使用 **VoxelMC UI v4.0** 原生体素美学（五材边框、7 套日夜主题、319 枚像素图标含 81 枚官方品牌像素徽标与 54 枚硬核科普/商业/视频/历史/隐喻图标、确定性离线程序音效与双 3D 导演引擎），把 **AI/Agent 评测、硬核科普、历史/事件/人物解说、商业财经系统论** 口播稿编译为**“盖住字幕也能看懂因果与机制”**的象形化演示视频。
 
 ---
 
@@ -41,6 +41,19 @@ description: 将 AI/Agent 评测、硬核科普、历史人物解说或商业财
 | **AI / Agent** | 终端敲命令 / 新旧双窗口对比 / IDE 自动打补丁 | `terminal-session` / `workspace-simulation` / `code-editor` | `skill-rack` / `emerald-patch` |
 | **AI / Agent** | 喂上下文 / 思考蓄力 / 工具链自愈 / 审批 / 分身 / Diff 收拢 | `agent-composer` / `agent-thinking` / `tool-circuit` / `approval-gate` / `subagent-chorus` / `diff-to-outcome` | `skill-rack` / `energy-bar` / `emerald-patch` |
 | **横评 / 3D数据** | 同题竞速 / 柱状对比 / 真 3D 体素柱阵 / 改造前后擦除 | `arena-duel` / `measured-bars` / `voxel-3d-chart` / `before-after-wipe` | `voxel-bricks` / `crown-emblem` |
+
+### 专项像素图标速选（优先使用贴合题材的图标，杜绝拿 RPG 装备硬凑）
+
+- **AI 大模型（`ai_models`）**：`ai_claude` / `ai_deepseek` / `ai_openai` / `ai_gemini` / `ai_grok` / `ai_qwen` / `ai_kimi` / `ai_doubao` / `ai_meta`
+- **AI 工具流（`ai_tools`）**：`tool_cursor` / `tool_copilot` / `tool_midjourney` / `tool_vscode` / `tool_ollama` / `tool_n8n` / `tool_dify` / `tool_huggingface` / `tool_comfyui`
+- **AI 生态与平台（`ai_ecosystem` / `ai_platforms`）**：`eco_perplexity` / `eco_coze` / `eco_mcp` / `eco_obsidian` / `eco_notion` / `eco_docker` / `eco_jimeng` / `eco_kling` / `eco_claudecode` / `plat_zhipu` / `plat_minimax` / `plat_github` / `plat_manus` / `plat_windsurf` / `plat_suno` / `plat_runway` / `plat_vidu` / `plat_langchain`
+- **AI 科普与架构（`ai_concepts`）**：`concept_neural_net` / `concept_gpu_card` / `concept_vram_wall` / `concept_token_cubes` / `concept_vector_space` / `concept_agent_brain` / `concept_mcp_plug` / `concept_context_window` / `concept_model_weights`
+- **硬核科普与工程（`science_tech`）**：`sci_wafer_die` / `sci_atom_quantum` / `sci_energy_funnel` / `sci_cooling_fan` / `sci_fiber_optic` / `sci_oscilloscope` / `sci_prism_light` / `sci_microscope` / `sci_battery_cell`
+- **商业财经与历史（`business_insight` / `history_world`）**：`biz_flywheel` / `biz_moat_castle` / `biz_candlestick` / `biz_balance_scale` / `biz_dossier_folder` / `biz_wax_seal` / `biz_magnifier_clue` / `biz_pyramid_tier` / `biz_money_vault` / `hist_pillar_temple` / `hist_ancient_scroll` / `hist_pocket_watch` / `hist_chess_king` / `hist_sailing_ship` / `hist_lighthouse` / `hist_chronicle_book` / `hist_monument_arch` / `hist_bridge_link`
+- **视频创作符号（`creator_video`）**：`vid_microphone` / `vid_timeline_cut` / `vid_ab_slider` / `vid_alert_siren` / `vid_target_bullseye` / `vid_mindmap_tree` / `vid_stopwatch` / `vid_checklist_board` / `vid_bomb_pitfall`
+- **语言框架与云原生（`dev_languages` / `cloud_infra`）**：`lang_python` / `lang_typescript` / `lang_javascript` / `lang_rust` / `lang_go` / `lang_react` / `lang_nextjs` / `lang_vue` / `lang_tailwind` / `infra_postgresql` / `infra_kubernetes` / `infra_redis` / `infra_supabase` / `infra_vercel` / `infra_cloudflare` / `infra_aws` / `infra_linux` / `infra_nodejs`
+- **创作软件、芯片系统与开源引擎（`creator_apps` / `os_hardware` / `oss_engines`）**：`app_figma` / `app_raycast` / `app_ffmpeg` / `app_remotion` / `app_capcut` / `app_blender` / `app_obs` / `app_linear` / `app_slack` / `hw_nvidia` / `hw_apple` / `hw_windows` / `hw_android` / `hw_chrome` / `hw_amd` / `hw_intel` / `hw_raspberrypi` / `hw_tailscale` / `oss_vite` / `oss_vitest` / `oss_bun` / `oss_tauri` / `oss_electron` / `oss_godot` / `oss_unity` / `oss_unreal` / `oss_openrouter`
+- **跨学科科普隐喻（`explainer_metaphors`）**：`exp_dna_helix` / `exp_planet_ring` / `exp_robot_arm` / `exp_firewall_shield` / `exp_magnet_growth` / `exp_iceberg_depth` / `exp_domino_chain` / `exp_filter_sieve` / `exp_trophy_podium`
 
 ---
 

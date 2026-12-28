@@ -139,9 +139,9 @@ export const TokensSection: React.FC = () => {
       <SectionHeader
         icon="hud_diamond"
         eyebrow="02 · DESIGN TOKENS, MATERIALS & PIXEL ASSETS"
-        title="设计令牌、184 图标库、精灵图集与高清插画中心"
-        description="统一管理 5 大签名材质、7 套日夜间生态主题、6 级稀有度发光系统、184 枚内置图标（136 枚 PNG + 48 枚 SVG）、12 套 3×3 透明游戏精灵图集与 8 套高清像素插画/空状态场景。"
-        badgeText="5 MATERIALS · 7 THEMES · 184 ICONS · 12 ATLASES · 8 HD"
+        title="设计令牌、319 图标库、27 套精灵图集与高清插画中心"
+        description="统一管理 5 大签名材质、7 套日夜间生态主题、6 级稀有度发光系统、319 枚内置图标（271 枚 PNG + 48 枚 SVG，含 81 枚官方品牌像素徽标与 54 枚 AI/科普/商业/视频/历史/隐喻专项图标）、27 套 3×3 透明游戏精灵图集与 8 套高清像素插画/空状态场景。"
+        badgeText="5 MATERIALS · 7 THEMES · 319 ICONS · 27 ATLASES · 8 HD"
       />
 
       {/* 1. 5 Signature Materials Dissection */}
@@ -447,13 +447,13 @@ export const TokensSection: React.FC = () => {
         </PixelCardFrame>
       </div>
 
-      {/* 4. 184-Icon Searchable & Filterable Pixel Asset Center */}
+      {/* 4. 319-Icon Searchable & Filterable Pixel Asset Center */}
       <PixelCardFrame
         mode="standard"
         header={
           <div className="wb-row" style={{ justifyContent: "space-between", width: "100%", flexWrap: "wrap", gap: 8 }}>
             <span style={{ fontWeight: 800, fontSize: 13.5 }}>
-              4. 内置 184 枚像素图标中心（136 PNG + 48 SVG · 当前显示 {filteredIcons.length} 枚）
+              4. 内置 319 枚像素图标中心（271 PNG + 48 SVG · 当前显示 {filteredIcons.length} 枚）
             </span>
             <PixelBadge variant="legendary" size="sm" marquee={false}>
               点击复制图标名
@@ -639,13 +639,13 @@ export const TokensSection: React.FC = () => {
         </div>
       </PixelCardFrame>
 
-      {/* 5. 12 × 3×3 Transparent Sprite Atlases */}
+      {/* 5. 27 × 3×3 Transparent Sprite Atlases */}
       <PixelCardFrame
         mode="standard"
         header={
           <div className="wb-row" style={{ justifyContent: "space-between", width: "100%", flexWrap: "wrap", gap: 8 }}>
             <span style={{ fontWeight: 800, fontSize: 13.5 }}>
-              5. 十二套 3×3 透明游戏精灵图集（MC_SPRITE_ATLASES · 384×384 RGBA · 单次 HTTP 请求）
+              5. 二十七套 3×3 透明游戏精灵图集（MC_SPRITE_ATLASES · 384×384 RGBA · 单次 HTTP 请求）
             </span>
             <PixelBadge variant="info" size="sm">
               {"<PixelAtlasSprite />"}

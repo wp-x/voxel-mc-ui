@@ -19,7 +19,7 @@ export const MASTER_ALL_IN_ONE_PROMPT = `你现在是 **VoxelMC UI v4.0** 专家
    - 日间阅读/商业解说：\`parchment\`（羊皮纸）、\`sandstone\`（晴昼砂岩）
    - 夜间沉浸/硬核科技：\`dawn\`（通用晨光）、\`hidden\`（紫金秘境）、\`spring\`、\`summer\`、\`autumn\`
    - 深色代码/终端容器内必须显式使用亮色文字（如 \`#F4F9F7\` / \`#6FF7B4\` / \`#FFE082\`），禁止在浅色主题下混用暗色文字令牌。
-4. **内置资源**：184 枚像素图标（\`<PixelIcon name="..." />\`，136 PNG + 48 SVG）、12 套 3×3 精灵图集（\`PixelAtlasSprite\`）、8 张场景插画（\`PixelIllustration\`）、18 种程序化音效（\`playSound\`）。
+4. **内置资源**：319 枚像素图标（\`<PixelIcon name="..." />\`，271 PNG + 48 SVG，含 81 枚官方原版像素化品牌徽标：AI 大模型/工具/生态/平台 + Python/TS/Rust/Go/React/Next.js/Vue/Tailwind + PostgreSQL/K8s/Redis/Supabase/Vercel/Cloudflare/AWS/Linux/Node + Figma/Raycast/FFmpeg/Remotion/剪映/Blender/OBS/Linear/Slack + NVIDIA/Apple/Windows/Android/Chrome/AMD/Intel/树莓派/Tailscale + Vite/Vitest/Bun/Tauri/Electron/Godot/Unity/Unreal/OpenRouter，以及 54 枚 AI 科普/硬件/商业/视频/历史/隐喻图标）、27 套 3×3 精灵图集（\`PixelAtlasSprite\`）、8 张场景插画（\`PixelIllustration\`）、18 种程序化音效（\`playSound\`）。
 
 ## 二、收到需求先自动路由到对应能力
 
@@ -94,7 +94,7 @@ export const UI_REFACTOR_PROMPT = `你是 **VoxelMC UI v4.0 资深前端架构�
 2. **按场景选入口**：
    - 博客/官网/落地页/个人主页：从 \`voxel-mc-ui/web\` 导入 \`SiteNavbar\`、\`HeroBanner\`、\`FeatureGrid\`、\`ArticleHeader\`、\`PostCard\`、\`PixelProse\`、\`CalloutBlock\`、\`PixelCodeBlock\`、\`PricingCard\`、\`SiteFooter\`。
    - 游戏系统/互动应用：从 \`voxel-mc-ui\` 导入 \`RpgTopHud\`、\`InventoryGrid\`、\`CraftingWorkbench\`、\`BossHealthBar\`、\`SurvivalVitalsBar\`、\`SkillTreeCanvas\`、\`LootDropCard\`、\`DialogueBalloon\`、\`PixelCommandPalette\`。
-   - 通用表面与表单：\`PixelPlaque\`、\`PixelCardFrame\`、\`GildedOctagonPanel\`、\`McStoneButton\`、\`PixelInput\`、\`PixelSelect\`、\`PixelSwitch\`、\`PixelSlider\`、\`SegmentedControl\`、\`PixelBadge\`、\`PixelModal\`、\`PixelDrawer\`、\`PixelIcon\`（184 枚内置图标）。
+   - 通用表面与表单：\`PixelPlaque\`、\`PixelCardFrame\`、\`GildedOctagonPanel\`、\`McStoneButton\`、\`PixelInput\`、\`PixelSelect\`、\`PixelSwitch\`、\`PixelSlider\`、\`SegmentedControl\`、\`PixelBadge\`、\`PixelModal\`、\`PixelDrawer\`、\`PixelIcon\`（319 枚内置图标）。
 3. **体验要求**：日间阅读默认 \`parchment\` / \`sandstone\`，暗夜工具/游戏默认 \`dawn\` / \`hidden\`，提供 \`<McThemeToggle mode="day-night" />\`；所有按钮和状态反馈接入 \`usePixelToast()\` 与程序化音效，零新增第三方 UI 依赖。
 
 参考规范：https://wp-x.github.io/voxel-mc-ui/llms.txt

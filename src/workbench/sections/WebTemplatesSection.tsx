@@ -644,7 +644,7 @@ const LandingTemplatePreview: React.FC = () => {
         }}
         metrics={[
           { label: "可复用组件", value: "90+", accent: "var(--mc-accent)" },
-          { label: "内置像素图标", value: "184 枚", accent: "var(--mc-green)" },
+          { label: "内置像素图标", value: "319 枚", accent: "var(--mc-green)" },
           { label: "日夜间主题", value: "7 套", accent: "var(--mc-cyan)" },
           { label: "静态排版 JS", value: "0 KB", accent: "var(--mc-purple)" },
         ]}
@@ -672,7 +672,7 @@ const LandingTemplatePreview: React.FC = () => {
                   $ pnpm add voxel-mc-ui
                 </div>
                 <div style={{ fontSize: 11, color: "var(--mc-text-muted)" }}>
-                  12 套 3×3 精灵图集 · 8 套高清像素插画 · 零外部依赖
+                  27 套 3×3 精灵图集 · 8 套高清像素插画 · 零外部依赖
                 </div>
               </div>
             </div>
