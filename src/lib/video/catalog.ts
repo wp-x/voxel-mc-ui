@@ -25,6 +25,8 @@ import type { MorphHammerSpec } from "./stage/MorphHammerStage";
 import type { CameraRigPreset } from "./stage/VideoCameraRig";
 import type { SceneTransitionKind } from "./stage/SceneSequence";
 import type { VideoAspectRatio } from "./types";
+import { extractCursorKinematicCues, governAudioCueDensity } from "./director/kinematics";
+import { applyDirectorPatch, type DirectorPatchSpec } from "./director/patchProtocol";
 
 export type StoryboardSceneType =
   | "chapter-bumper"
@@ -422,15 +424,24 @@ export const VOXEL_VIDEO_CATALOG: VideoCatalogEntry[] = [
 ];
 
 /**
- * Automatically derives deterministic, frame-accurate VoxelMC audio cues from any storyboard.
+ * Automatically derives deterministic, frame-accurate VoxelMC audio cues from any storyboard,
+ * including spatial stereo panning, velocity-coupled cursor foley, and non-destructive DirectorPatch overrides.
  */
-export function extractStoryboardAudioCues(storyboard: VoxelVideoStoryboard): VideoAudioCue[] {
+export function extractStoryboardAudioCues(
+  rawStoryboard: VoxelVideoStoryboard,
+  patch?: DirectorPatchSpec | null
+): VideoAudioCue[] {
+  const storyboard = patch ? applyDirectorPatch(rawStoryboard, patch) : rawStoryboard;
   const cues: VideoAudioCue[] = [];
   const fps = storyboard.fps || 30;
   let offset = 0;
 
-  for (const scene of storyboard.scenes) {
+  for (let sceneIdx = 0; sceneIdx < storyboard.scenes.length; sceneIdx++) {
+    const scene = storyboard.scenes[sceneIdx];
     const dur = Math.max(1, scene.durationFrames);
+    const sceneOv = patch?.sceneOverrides?.[scene.id];
+    const sfxGain = sceneOv?.sfxGain ?? 1;
+    const beforeSceneCount = cues.length;
 
     // Transition cue centered right before the scene starts
     if (offset > 0 && (storyboard.cameraMode ?? "world-3d") === "morph-hammer") {
@@ -439,6 +450,8 @@ export function extractStoryboardAudioCues(storyboard: VoxelVideoStoryboard): Vi
         fps,
         sound: "cloud_whoosh",
         volume: 0.42,
+        pan: sceneIdx % 2 === 0 ? -0.22 : 0.22,
+        velocityCurve: [0.1, 0.28, 0.65, 1.0, 0.72, 0.35, 0.12],
         label: "视觉锤抽离形变",
         sceneId: scene.id,
       });
@@ -447,6 +460,7 @@ export function extractStoryboardAudioCues(storyboard: VoxelVideoStoryboard): Vi
         fps,
         sound: "click",
         volume: 0.68,
+        pan: 0,
         label: "视觉锤锚定落位",
         sceneId: scene.id,
       });
@@ -456,6 +470,8 @@ export function extractStoryboardAudioCues(storyboard: VoxelVideoStoryboard): Vi
         fps,
         sound: "cloud_whoosh",
         volume: 0.34,
+        pan: sceneIdx % 2 === 0 ? 0.3 : -0.3,
+        velocityCurve: [0.08, 0.35, 0.82, 1.0, 0.78, 0.32, 0.08],
         label: "3D 一镜运镜滑行",
         sceneId: scene.id,
       });
@@ -898,10 +914,49 @@ export function extractStoryboardAudioCues(storyboard: VoxelVideoStoryboard): Vi
       }
     }
 
+    // Inject kinematic stereo foley for director-added custom cursor choreography
+    if (sceneOv?.customCursor && sceneOv.customCursor.waypoints.length >= 2) {
+      const mergedWps = sceneOv.customCursor.waypoints.map((wp, idx) => {
+        const id = wp.id || `wp-${idx}`;
+        const ov = sceneOv.cursorWaypoints?.[id];
+        return ov
+          ? {
+              ...wp,
+              id,
+              xPercent: ov.xPercent ?? wp.xPercent,
+              yPercent: ov.yPercent ?? wp.yPercent,
+              apexOffset: ov.apexOffset ?? wp.apexOffset,
+              label: ov.label ?? wp.label,
+            }
+          : { ...wp, id };
+      });
+      cues.push(
+        ...extractCursorKinematicCues(mergedWps, {
+          fps,
+          sceneOffsetFrame: offset,
+          sceneId: scene.id,
+        })
+      );
+    }
+
+    // Apply per-scene non-destructive sfxGain (0 mutes scene cues cleanly)
+    if (sfxGain !== 1) {
+      if (sfxGain <= 0.001) {
+        cues.length = beforeSceneCount;
+      } else {
+        for (let k = beforeSceneCount; k < cues.length; k++) {
+          cues[k].volume = Number(((cues[k].volume ?? 0.75) * sfxGain).toFixed(3));
+        }
+      }
+    }
+
     offset += dur;
   }
 
-  return cues.sort((a, b) => a.frame - b.frame);
+  return governAudioCueDensity(
+    cues.sort((a, b) => a.frame - b.frame),
+    fps
+  );
 }
 
 export interface StoryboardValidationIssue {

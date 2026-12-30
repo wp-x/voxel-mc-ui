@@ -1,6 +1,7 @@
 import React from "react";
 import { easeInOutQuad, evaluateSpring, useMcClock, useMcUi } from "../../core";
 import type { McBaseProps, MotionTimelineProps } from "../../core";
+import type { CameraRigOffset } from "../director/patchProtocol";
 import { interpolateKeyframes } from "../types";
 import { useVideoStage } from "./VideoStage";
 
@@ -38,6 +39,8 @@ export interface VideoCameraRigProps extends MotionTimelineProps, McBaseProps {
   };
   /** Frame timestamps where the camera emits a crisp micro impact shake. */
   shakeFrames?: number[];
+  /** Optional non-destructive 3D/2D director framing offset layered on top of preset/keyframes. */
+  rigOffset?: CameraRigOffset;
   children?: React.ReactNode;
 }
 
@@ -51,6 +54,7 @@ export const VideoCameraRig: React.FC<VideoCameraRigProps> = ({
   keyframes,
   focusRect,
   shakeFrames = [],
+  rigOffset,
   frame: controlledFrame,
   fps: fpsProp,
   staticMode = false,
@@ -207,6 +211,23 @@ export const VideoCameraRig: React.FC<VideoCameraRigProps> = ({
     }
   }
 
+  if (rigOffset) {
+    if (rigOffset.x) tx += rigOffset.x;
+    if (rigOffset.y) ty += rigOffset.y;
+    if (rigOffset.scale !== undefined && rigOffset.scale > 0) scale *= rigOffset.scale;
+    if (rigOffset.rotateX) rotX += rigOffset.rotateX;
+    if (rigOffset.rotateY) rotY += rigOffset.rotateY;
+    if (rigOffset.rotateZ) rotZ += rigOffset.rotateZ;
+  }
+
+  // Lift Z clearance automatically when 3D pitch/yaw is active so edges never dip into negative Z behind parent Voxel3DSlab
+  const radX = (Math.abs(rotX) * Math.PI) / 180;
+  const radY = (Math.abs(rotY) * Math.PI) / 180;
+  const zLift =
+    radX > 0.001 || radY > 0.001
+      ? Math.ceil(stage.width * 0.54 * Math.sin(radY) + stage.height * 0.54 * Math.sin(radX) + 6)
+      : 0;
+
   return (
     <div
       className={className}
@@ -216,6 +237,7 @@ export const VideoCameraRig: React.FC<VideoCameraRigProps> = ({
         height: "100%",
         perspective: 1600,
         transformStyle: "preserve-3d",
+        isolation: "isolate",
         ...style,
       }}
     >
@@ -224,7 +246,7 @@ export const VideoCameraRig: React.FC<VideoCameraRigProps> = ({
           width: "100%",
           height: "100%",
           transformOrigin: "center center",
-          transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`,
+          transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${zLift}px) scale(${scale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`,
           willChange: "transform",
           display: "flex",
           flexDirection: "column",

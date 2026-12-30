@@ -12,8 +12,10 @@ import rawVoiceManifest from "../../public/voiceovers/manifest.json";
 import "../../src/lib/core/tokens.css";
 import { McUiProvider } from "../../src/lib/core/McUiProvider";
 import {
+  DEFAULT_DIRECTOR_SHOWCASE_PATCH,
   PRESET_BUSINESS_COMMENTARY_16X9,
   PRESET_CLAUDE_CODE_REVIEW,
+  PRESET_DIRECTOR_SHOWCASE_16X9,
   PRESET_EXPLAINER_SHORT_9X16,
   PRESET_MODEL_ARENA_BENCHMARK,
   PRESET_MORPH_HAMMER_REVIEW,
@@ -22,7 +24,7 @@ import {
   PRESET_VERTICAL_CREATOR_SHORT,
   StoryboardPlayer,
 } from "../../src/lib/video";
-import type { VoxelVideoStoryboard } from "../../src/lib/video";
+import type { DirectorPatchSpec, VoxelVideoStoryboard } from "../../src/lib/video";
 
 interface VoiceoverManifestScene {
   id: string;
@@ -95,6 +97,7 @@ export function applyVoiceoverTiming(storyboard: VoxelVideoStoryboard): VoxelVid
 
 interface StoryboardCompProps {
   storyboard: VoxelVideoStoryboard;
+  patch?: DirectorPatchSpec;
   audioFile?: string;
   showSafeZone?: boolean;
   showSubtitles?: boolean;
@@ -102,6 +105,7 @@ interface StoryboardCompProps {
 
 const StoryboardComp: React.FC<StoryboardCompProps> = ({
   storyboard,
+  patch,
   audioFile,
   showSafeZone = false,
   showSubtitles = false,
@@ -166,6 +170,7 @@ const StoryboardComp: React.FC<StoryboardCompProps> = ({
       >
         <StoryboardPlayer
           storyboard={storyboard}
+          patch={patch}
           frame={frame}
           fps={fps}
           showSafeZone={showSafeZone}
@@ -182,6 +187,7 @@ function calcFrames(sb: VoxelVideoStoryboard): number {
   return sb.scenes.reduce((sum, sc) => sum + Math.max(1, sc.durationFrames), 0);
 }
 
+const VOICED_DIRECTOR_SHOWCASE_16X9 = applyVoiceoverTiming(PRESET_DIRECTOR_SHOWCASE_16X9);
 const VOICED_MORPH_HAMMER_SHORT = applyVoiceoverTiming(PRESET_MORPH_HAMMER_SHORT);
 const VOICED_MORPH_HAMMER_REVIEW = applyVoiceoverTiming(PRESET_MORPH_HAMMER_REVIEW);
 const VOICED_VERTICAL_CREATOR_SHORT = applyVoiceoverTiming(PRESET_VERTICAL_CREATOR_SHORT);
@@ -194,6 +200,21 @@ const VOICED_EXPLAINER_SHORT_9X16 = applyVoiceoverTiming(PRESET_EXPLAINER_SHORT_
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="DirectorShowcase16x9"
+        component={StoryboardComp as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={calcFrames(VOICED_DIRECTOR_SHOWCASE_16X9)}
+        fps={VOICED_DIRECTOR_SHOWCASE_16X9.fps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          storyboard: VOICED_DIRECTOR_SHOWCASE_16X9,
+          patch: DEFAULT_DIRECTOR_SHOWCASE_PATCH,
+          audioFile: "sfx/director-showcase.wav",
+          showSafeZone: false,
+          showSubtitles: Boolean(VOICED_DIRECTOR_SHOWCASE_16X9.showSubtitles),
+        }}
+      />
       <Composition
         id="MorphHammerShort9x16"
         component={StoryboardComp as unknown as React.FC<Record<string, unknown>>}

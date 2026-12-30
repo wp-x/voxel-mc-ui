@@ -275,22 +275,29 @@ pnpm --dir remotion-studio exec remotion render ClaudeReview16x9 ../out/claude-r
 pnpm --dir remotion-studio exec remotion render ClaudeWorkflow9x16 ../out/claude-workflow-9x16.mp4 --codec h265
 ```
 
-### 3. 本机内置零依赖渲染器（`scripts/render_video.mjs`）
+### 3. 开源全平台双擎渲染器与交互式导演工作站（`pnpm studio` & `scripts/render_video.mjs`）
 
-无需远端或 Playwright，本机具备 Chrome + FFmpeg 即可离线直出（默认 H.265，`--codec h264` 可切回 H.264）：
+为了让所有开源用户在任何环境下都能零门槛审片、精修与出片，本仓库内置了 **100% 纯 TypeScript 零第三方依赖的无头导演内核（`src/lib/video/director/`）** 与双擎导出链路（零 MPL/LGPL 传染依赖，纯正 MIT）：
+
+- **非破坏性人机协同补丁（`DirectorPatchSpec`）**：所有手动调整（鼠标手部微弧 `apexOffset`、点击落点、单幕时长微调、3D 机位俯仰/偏航/缩放偏置 `rigOffset`、局部聚光放大镜 `focusLoupe`、`I/O` 区间）均通过稳定语义 ID 独立存储，AI 续改剧本绝不覆盖人工精修。
+- **物理运动学指针与速度声像拟音（`kinematics.ts`）**：`ActionCursor` 原生采用 Fitts 定律非对称加减速、法向拱度样条弧线、速度自适应倾角、点击驻留回弹，以及背包装备/芯片拖拽时的**二阶临界阻尼摆锤物理**；音效引擎从运动速率包络与屏幕横坐标自动推算空间立体声像 `Pan (-0.48..+0.48)`，并内置高频晶音防轰炸节流器（`governAudioCueDensity`）。
+- **DOM/3D 语义帧钉批注与 AI 返修工单（`StagePin`）**：在导演台暂停并拖框或点击问题区域，自动嗅探命中的 React 母版组件路径、图标名、文本内容及越界/安全区侵入诊断，一键复制 **Markdown 语义工单** 或 **审片拼图 PNG** 发给 AI 精准定位返修。
+- **内容寻址轻量版本栈（`TakeLedger`）**：基于同步 64-bit 确定性指纹 `takeHash`（`T01..Tn`），单个快照仅数 KB，支持同帧左右分屏 A/B 对比与无损回滚，导出前支持 `--confirm <takeHash>` 锁版校验。
+- **零环境离线审片单页（`Proof-Txx.html`）**：无需后端即可在网页端一键下载内嵌立体声配乐与帧钉批注器的单文件 HTML，双击 `file://` 即可离线审片。
 
 ```bash
-# 渲染 16:9 硬核科普（视觉锤导演）
-node scripts/render_video.mjs --preset science-explainer --aspect 16:9 --theme dawn --fps 30 --codec h265 --out out/science-explainer-16x9.mp4
+# 启动独立全屏视频剪辑台 VoxelCut Studio（http://127.0.0.1:4399/?studio=1；组件库成品样片展示页位于 /#videostudio）
+# 支持新建工程、21 套母版自由拼装、右侧表单实时改文案与数据、一键触发 IndexTTS2 配音锁帧、网页流式直出 MP4 与 .director-workspace 自动留版
+pnpm studio
 
-# 渲染 16:9 商业深度解说（一镜到底）
-node scripts/render_video.mjs --preset business-commentary --aspect 16:9 --theme parchment --fps 30 --codec h265 --out out/business-commentary-16x9.mp4
+# 双擎智能直出：有 FFmpeg 自动走 H.265 母带；无 FFmpeg 自动启用 Chrome 原生 WebCodecs + 纯 TS MIT muxToIsoMp4 封装！
+node scripts/render_video.mjs --preset science-explainer --aspect 16:9 --theme dawn --fps 30 --engine auto --out out/science-explainer-16x9.mp4
 
-# 渲染 9:16 竖屏全领域爆款科普（视觉锤导演）
-node scripts/render_video.mjs --preset explainer-short --aspect 9:16 --theme parchment --fps 30 --codec h265 --out out/explainer-short-9x16.mp4
+# 显式指定零 FFmpeg WebCodecs MIT 引擎 + 区间导出 + 版本指纹确认锁
+node scripts/render_video.mjs --preset business-commentary --engine webcodecs --range 0:120 --resolution 1080p --out out/business-intro.mp4
 
-# 渲染 Agent 生成的自定义分镜 JSON（支持 --resolution 4k）
-node scripts/render_video.mjs --storyboard ./my-explainer.json --aspect 16:9 --theme dawn --resolution 1080p --out out/my-explainer.mp4
+# 渲染自定义分镜 JSON + 非破坏性人工精修补丁 Patch
+node scripts/render_video.mjs --storyboard ./my-explainer.json --patch ./.director-workspace/my-explainer.patch.json --resolution 1080p --out out/my-explainer.mp4
 ```
 
 ### 4. 在自定义 Remotion 项目中接入

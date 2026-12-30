@@ -12,6 +12,12 @@ export interface VideoAudioCue {
   channel?: SoundChannel;
   /** Relative gain multiplier in [0..1.5], default 1. */
   volume?: number;
+  /** Optional explicit stereo pan in [-1..+1] (-1 = left, 0 = center, +1 = right). */
+  pan?: number;
+  /** Optional normalized speed contour [0..1] modulating motion sweep envelope so audio peak locks to fastest frame. */
+  velocityCurve?: number[];
+  /** Subtle pitch shift in semitones (-6..+6) for natural physical micro-variation. */
+  pitchSemitones?: number;
   label?: string;
   sceneId?: string;
 }
@@ -465,7 +471,7 @@ class ProceduralSoundEngine {
     return this.ctx;
   }
 
-  public play(id: SoundEffectId, volume = 0.65, override?: SoundOverride): void {
+  public play(id: SoundEffectId, volume = 0.65, override?: SoundOverride, pan = 0): void {
     if (volume <= 0.001) return;
     if (id === "hover") {
       const now = typeof performance !== "undefined" ? performance.now() : Date.now();
@@ -518,7 +524,14 @@ class ProceduralSoundEngine {
       source.buffer = buffer;
       gain.gain.value = clampedVol;
       source.connect(gain);
-      gain.connect(ctx.destination);
+      if (Math.abs(pan) > 0.01 && typeof ctx.createStereoPanner === "function") {
+        const panner = ctx.createStereoPanner();
+        panner.pan.value = Math.max(-1, Math.min(1, pan));
+        gain.connect(panner);
+        panner.connect(ctx.destination);
+      } else {
+        gain.connect(ctx.destination);
+      }
       source.start();
     } catch {
       // Safe no-op if context closed or blocked
@@ -526,9 +539,54 @@ class ProceduralSoundEngine {
   }
 }
 
+export interface SoundSynthesisModulation {
+  /** Normalized speed contour [0..1] (e.g. 25 samples from cursor/camera spline) shaping amplitude & brilliance. */
+  velocityCurve?: number[];
+  /** Pitch shift in semitones (-6..+6). */
+  pitchSemitones?: number;
+}
+
 /** Synthesizes deterministic PCM float samples [-1, 1] at 44.1kHz for any VoxelMC sound effect. */
-export function synthesizeSoundSamples(id: SoundEffectId): Float32Array {
-  return generateSamples(id);
+export function synthesizeSoundSamples(
+  id: SoundEffectId,
+  modulation?: SoundSynthesisModulation
+): Float32Array {
+  let samples = generateSamples(id);
+  if (!modulation) return samples;
+
+  if (modulation.pitchSemitones && Math.abs(modulation.pitchSemitones) > 0.01) {
+    const semi = Math.max(-6, Math.min(6, modulation.pitchSemitones));
+    const rate = Math.pow(2, semi / 12);
+    const outLen = Math.max(8, Math.round(samples.length / rate));
+    const pitched = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const srcPos = i * rate;
+      const idx = Math.floor(srcPos);
+      const frac = srcPos - idx;
+      const a = samples[Math.min(samples.length - 1, idx)] ?? 0;
+      const b = samples[Math.min(samples.length - 1, idx + 1)] ?? a;
+      pitched[i] = a + (b - a) * frac;
+    }
+    samples = pitched;
+  }
+
+  if (modulation.velocityCurve && modulation.velocityCurve.length >= 3) {
+    const curve = modulation.velocityCurve;
+    const n = curve.length - 1;
+    const shaped = new Float32Array(samples.length);
+    for (let i = 0; i < samples.length; i++) {
+      const u = i / Math.max(1, samples.length - 1);
+      const pos = u * n;
+      const idx = Math.min(n - 1, Math.floor(pos));
+      const frac = pos - idx;
+      const vel = Math.max(0, Math.min(1.2, curve[idx] * (1 - frac) + curve[idx + 1] * frac));
+      // Blend baseline contour (35%) with kinematic speed peak (65%) so peak locks to fastest frame
+      shaped[i] = samples[i] * (0.35 + 0.85 * vel);
+    }
+    samples = shaped;
+  }
+
+  return samples;
 }
 
 /**

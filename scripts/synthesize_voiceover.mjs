@@ -24,6 +24,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const DEFAULT_PRESETS = [
+  "director-showcase",
   "science-explainer",
   "business-commentary",
   "explainer-short",
@@ -501,7 +502,11 @@ async function main() {
       scenes: syncedScenes,
     };
 
+    const presetPatch =
+      presetId === "director-showcase" ? videoMod.DEFAULT_DIRECTOR_SHOWCASE_PATCH : null;
+
     const masterWav = videoMod.mixStoryboardSoundtrackToWav(syncedStoryboard, {
+      patch: presetPatch,
       bgmStyle,
       bgmVolume: opts.bgmVol,
       voiceDuckDepth: opts.voiceDuckDepth,

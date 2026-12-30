@@ -59,7 +59,7 @@ export const MASTER_ALL_IN_ONE_PROMPT = `你现在是 **VoxelMC UI v4.0** 专家
 - **配音、动感配乐与渲染流水线**：
   - 每幕编写 24–38 字自然口语 \`voiceover\`（避免 \`# / -> × %\` 等生硬符号，改为中文口语如“百分之九十四”“三倍”），\`showSubtitles: true\`。
   - 立体声动感配乐：\`audio.bgmStyle\` 可选 \`tech-pulse\`（科技电音）/ \`editorial-groove\`（羊皮纸木琴律动）/ \`arena-hype\` / \`minimal-focus\`，配音时自动侧链闪避（\`bgmVolume: 0.26\`）。
-  - 标准输出：完整 \`VoxelVideoStoryboard\` JSON + 一键执行命令（\`INDEXTTS2_URL=<你的TTS地址> node scripts/synthesize_voiceover.mjs\` 配音锁帧 → \`pnpm --dir remotion-studio exec remotion render <CompId> ../out/video.mp4 --codec h265\` 或本地 \`node scripts/render_video.mjs\`）。
+  - 标准输出：完整 \`VoxelVideoStoryboard\` JSON + 一键执行命令（\`pnpm studio\` 打开 \`http://127.0.0.1:4399/?studio=1\` 独立全屏剪辑台实时改字/一键配音/调轨迹；或 \`INDEXTTS2_URL=<你的TTS地址> node scripts/synthesize_voiceover.mjs\` 配音锁帧 → \`node scripts/render_video.mjs --engine auto\` 双擎直出 MP4 / \`pnpm --dir remotion-studio exec remotion render <CompId> ../out/video.mp4 --codec h265\`）。
 
 ## 三、在线规范参考（若你支持联网可直接读取最新目录）
 - 机器可读总索引：https://wp-x.github.io/voxel-mc-ui/llms.txt

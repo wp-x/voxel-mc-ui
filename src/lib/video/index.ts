@@ -35,6 +35,7 @@ export * from "./agent/StoryboardPlayer";
 export * from "./catalog";
 export * from "./presets";
 export * from "./audio/voxelBeatEngine";
+export * from "./director";
 export {
   MC_AUDIO_SAMPLE_RATE,
   mixAudioCuesToWav,

@@ -4,9 +4,11 @@ import {
   synthesizeSoundSamples,
   type VideoAudioCue,
 } from "../../core/soundEngine";
-import type { BiomeThemeId, SoundEffectId } from "../../core/types";
+import type { BiomeThemeId } from "../../core/types";
 import type { VoxelVideoStoryboard } from "../catalog";
 import { extractStoryboardAudioCues } from "../catalog";
+import { applyDirectorPatch, type DirectorPatchSpec } from "../director/patchProtocol";
+import { governAudioCueDensity } from "../director/kinematics";
 
 export type VideoBgmStyle =
   | "tech-pulse"
@@ -39,6 +41,19 @@ export interface StoryboardSoundtrackOptions {
   voiceSegments?: VoiceoverSegment[];
   /** Extra dB-equivalent linear duck depth applied to BGM while voiceover is speaking (0..0.75, default 0.42 -> ~-4.7dB). */
   voiceDuckDepth?: number;
+  /** Optional non-destructive DirectorPatchSpec applied before extracting cues and scene boundaries. */
+  patch?: DirectorPatchSpec | null;
+  /** Enables automatic high-frequency restraint & rapid-stagger tactile taper (default true). */
+  governDensity?: boolean;
+}
+
+export interface SoundtrackEnvelopeSummary {
+  /** Normalized [0..1] BGM energy buckets across the timeline. */
+  bgmBuckets: number[];
+  /** Normalized [0..1] sidechain ducking attenuation buckets across the timeline. */
+  duckBuckets: number[];
+  /** Resolved governed cues with spatial pan and frame timestamps for multi-track display. */
+  cues: VideoAudioCue[];
 }
 
 const SR = MC_AUDIO_SAMPLE_RATE;
@@ -705,11 +720,14 @@ export function mixStoryboardSoundtrackToWav(
   }
 
   // Mix deterministic VoxelMC UI & hero SFX cues + compute auto-ducking envelope on BGM
-  const cues: VideoAudioCue[] = extractStoryboardAudioCues(storyboard);
+  const effectiveStoryboard = options.patch ? applyDirectorPatch(storyboard, options.patch) : storyboard;
+  const rawCues: VideoAudioCue[] = extractStoryboardAudioCues(effectiveStoryboard, options.patch);
+  const cues: VideoAudioCue[] =
+    options.governDensity === false ? rawCues : governAudioCueDensity(rawCues, fps);
   const sfxL = new Float32Array(totalSamples);
   const sfxR = new Float32Array(totalSamples);
   const duckEnv = new Float32Array(totalSamples);
-  const sampleCache = new Map<SoundEffectId, Float32Array>();
+  const sampleCache = new Map<string, Float32Array>();
 
   for (let cIdx = 0; cIdx < cues.length; cIdx++) {
     const cue = cues[cIdx];
@@ -717,21 +735,37 @@ export function mixStoryboardSoundtrackToWav(
     const startSample = Math.round((Math.max(0, cue.frame) / Math.max(1, cueFps)) * SR);
     if (startSample >= totalSamples) continue;
 
-    let buf = sampleCache.get(cue.sound);
+    const hasMod = Boolean(cue.pitchSemitones || cue.velocityCurve);
+    const cacheKey = hasMod
+      ? `${cue.sound}|p:${cue.pitchSemitones ?? 0}|v:${cue.velocityCurve ? cue.velocityCurve.join(",") : ""}`
+      : cue.sound;
+    let buf = sampleCache.get(cacheKey);
     if (!buf) {
-      buf = synthesizeSoundSamples(cue.sound);
-      sampleCache.set(cue.sound, buf);
+      buf = synthesizeSoundSamples(
+        cue.sound,
+        hasMod
+          ? { pitchSemitones: cue.pitchSemitones, velocityCurve: cue.velocityCurve }
+          : undefined
+      );
+      sampleCache.set(cacheKey, buf);
     }
 
     const ch = cue.channel ?? MC_SOUND_CHANNEL_MAP[cue.sound] ?? "ui";
     const gain = (cue.volume ?? 1) * (ch === "sfx" ? sfxVol : uiVol);
-    // Subtle stereo spread on ticks/clicks, centered on big hero impacts
+    // Use explicit kinematic spatial stereo pan when present; fallback to subtle alternating spread
     const isHero =
       cue.sound === "achievement_chime" ||
       cue.sound === "unlock_chord" ||
       cue.sound === "error_buzz" ||
-      cue.sound === "cloud_whoosh";
-    const pan = isHero ? 0 : (cIdx % 2 === 0 ? -0.14 : 0.14);
+      (cue.sound === "cloud_whoosh" && cue.pan === undefined);
+    const pan =
+      cue.pan !== undefined
+        ? Math.max(-0.85, Math.min(0.85, cue.pan))
+        : isHero
+          ? 0
+          : cIdx % 2 === 0
+            ? -0.14
+            : 0.14;
     const gL = Math.cos(((pan + 1) * Math.PI) / 4) * gain;
     const gR = Math.sin(((pan + 1) * Math.PI) / 4) * gain;
 
@@ -859,4 +893,87 @@ export function mixStoryboardSoundtrackToWav(
   }
 
   return wav;
+}
+
+/**
+ * Fast (<2ms) analytical envelope estimator for the Voxel Multi-Track Director Timeline.
+ * Produces deterministic BGM rhythm bars, sidechain ducking contour, and governed spatial SFX cues
+ * without allocating full 44.1kHz PCM buffers on every UI edit.
+ */
+export function computeSoundtrackEnvelopes(
+  storyboard: VoxelVideoStoryboard,
+  options: {
+    patch?: DirectorPatchSpec | null;
+    bucketCount?: number;
+  } = {}
+): SoundtrackEnvelopeSummary {
+  const effective = options.patch ? applyDirectorPatch(storyboard, options.patch) : storyboard;
+  const fps = Math.max(1, effective.fps || 30);
+  const totalFrames = Math.max(
+    1,
+    effective.scenes.reduce((sum, s) => sum + Math.max(1, s.durationFrames), 0)
+  );
+  const durationSec = totalFrames / fps;
+  const style = resolveStoryboardBgmStyle(effective);
+  const buckets = Math.max(32, Math.min(480, options.bucketCount ?? 160));
+  const rawCues = extractStoryboardAudioCues(effective, options.patch);
+  const cues = governAudioCueDensity(rawCues, fps);
+
+  const bgmBuckets = new Array<number>(buckets).fill(0);
+  const duckBuckets = new Array<number>(buckets).fill(0);
+
+  // Scene boundary timestamps & voiceover speaking spans
+  const voiceSpans: Array<[number, number]> = [];
+  const boundariesSec: number[] = [];
+  let fCursor = 0;
+  for (let i = 0; i < effective.scenes.length; i++) {
+    const sc = effective.scenes[i];
+    const startSec = fCursor / fps;
+    const endSec = (fCursor + Math.max(1, sc.durationFrames)) / fps;
+    if (i > 0) boundariesSec.push(startSec);
+    if (sc.voiceover && sc.voiceover.trim().length > 0) {
+      voiceSpans.push([startSec + 0.16, Math.max(startSec + 0.25, endSec - 0.34)]);
+    }
+    fCursor += Math.max(1, sc.durationFrames);
+  }
+
+  const profile = style === "none" ? null : STYLE_PROFILES[style];
+  const stepSec = profile ? 60 / profile.bpm / 4 : 0.125;
+
+  for (let b = 0; b < buckets; b++) {
+    const tSec = ((b + 0.5) / buckets) * durationSec;
+    if (profile) {
+      const stepIdx = Math.floor(tSec / stepSec) % 16;
+      const stepPhase = (tSec % stepSec) / stepSec;
+      const kick = profile.kickPattern[stepIdx] * Math.exp(-stepPhase * 3.2);
+      const snare = profile.snarePattern[stepIdx] * Math.exp(-stepPhase * 3.8);
+      const bass = profile.bassPattern[stepIdx] * 0.42;
+      const arp = profile.arpPattern[stepIdx] >= 0 ? 0.28 : 0.08;
+      let riserBoost = 0;
+      for (const bSec of boundariesSec) {
+        const dt = bSec - tSec;
+        if (dt >= 0 && dt <= 0.48) riserBoost = Math.max(riserBoost, (1 - dt / 0.48) * 0.36);
+      }
+      bgmBuckets[b] = Number(Math.min(1, 0.16 + kick * 0.46 + snare * 0.36 + bass * 0.24 + arp + riserBoost).toFixed(3));
+    }
+
+    let duck = 0;
+    for (const [vs, ve] of voiceSpans) {
+      if (tSec >= vs && tSec <= ve) {
+        duck = Math.max(duck, 0.44);
+      } else if (tSec > ve && tSec <= ve + 0.24) {
+        duck = Math.max(duck, 0.44 * (1 - (tSec - ve) / 0.24));
+      }
+    }
+    for (const cue of cues) {
+      const cSec = cue.frame / (cue.fps ?? fps);
+      const dt = tSec - cSec;
+      if (dt >= 0 && dt <= 0.22 && (cue.sound === "achievement_chime" || cue.sound === "unlock_chord")) {
+        duck = Math.max(duck, 0.32 * (1 - dt / 0.22));
+      }
+    }
+    duckBuckets[b] = Number(Math.min(0.75, duck).toFixed(3));
+  }
+
+  return { bgmBuckets, duckBuckets, cues };
 }

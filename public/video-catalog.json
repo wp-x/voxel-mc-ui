@@ -444,6 +444,7 @@
     }
   ],
   "presets": [
+    "director-showcase",
     "claude-review",
     "arena-benchmark",
     "vertical-short",

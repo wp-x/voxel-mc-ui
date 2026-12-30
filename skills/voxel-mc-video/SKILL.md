@@ -88,15 +88,19 @@ description: 将 AI/Agent 评测、硬核科普、历史人物解说或商业财
      pnpm --dir remotion-studio exec remotion render ClaudeReview16x9 ../out/claude-review-16x9.mp4 --codec h265
      pnpm --dir remotion-studio exec remotion render ClaudeWorkflow9x16 ../out/claude-workflow-9x16.mp4 --codec h265
      ```
-   - **本机兜底零依赖渲染（支持内置 `--preset` 或自定义 `--storyboard`，默认 H.265）**：
+   - **开源全平台双擎渲染与交互式导演台（零 FFmpeg 亦可直出 MP4）**：
      ```bash
+     # 独立全屏视频剪辑台 VoxelCut Studio（http://127.0.0.1:4399/?studio=1）：支持新建/导入工程、21 套母版增删改、右侧表单实时改字/数据、一键 IndexTTS2 配音锁帧、四轨时间轴、舞台直拖鼠标弧线、语义帧钉工单与网页直出 MP4
+     pnpm studio
+
+     # 命令行双擎直出（--engine auto：有 FFmpeg 自动走 H.265；无 FFmpeg 自动走 Chrome WebCodecs + 纯 TS MIT MP4 封装器）
      node scripts/render_video.mjs \
        --preset science-explainer \
        --aspect 16:9 \
        --theme dawn \
        --fps 30 \
-       --codec h265 \
+       --engine auto \
        --out ./out/science-explainer-16x9.mp4
      ```
-     （自定义分镜改用 `--storyboard ./storyboard.json`；竖屏版用 `--preset explainer-short --aspect 9:16 --theme parchment`。）
+     （自定义分镜改用 `--storyboard ./storyboard.json`；若用户已在导演台手调过轨迹或机位，附带 `--patch ./.director-workspace/<id>.patch.json` 与 `--confirm <takeHash>`，**修改分镜时务必保留原 `scene.id` 与指针 `waypoint.id`，严禁清空用户的非破坏性 `patch.json` 手调数据**；收到导演台导出的「语义帧钉返修工单」时，直接按工单中的 `Scene#XX[id:type] > Component` 路径精准返修。）
 4. **抽帧审片与声画核验**：渲染后用 `ffmpeg` 抽关键帧检查零穿模形变、真 `16:9` 满高构图、安全区字幕条无遮挡与像素图标完整加载，并用 `ffprobe` 确认 `hevc` 视频轨、`aac` 有声主轨与 `public/voiceovers/manifest.json` 帧数一致。

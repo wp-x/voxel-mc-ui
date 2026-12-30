@@ -13,3 +13,4 @@ remotion-studio/node_modules/
 public/sfx/
 public/voiceovers/*/*.wav
 public/voiceovers/.cache.json
+.director-workspace/

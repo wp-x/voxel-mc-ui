@@ -6,6 +6,15 @@ import type { StoryboardSceneSpec, VoxelVideoStoryboard } from "../catalog";
 import { ChapterBumper } from "../creator/ChapterBumper";
 import { ConceptReframeCard } from "../creator/ConceptReframeCard";
 import { PresenterFrame } from "../creator/PresenterFrame";
+import { SpotlightLoupe } from "../creator/SpotlightLoupe";
+import { DirectorSceneProvider } from "../director/DirectorSceneContext";
+import type { KinematicWaypoint } from "../director/kinematics";
+import {
+  applyDirectorPatch,
+  type DirectorPatchSpec,
+  type SceneDirectorOverride,
+} from "../director/patchProtocol";
+import { ActionCursor } from "../stage/ActionCursor";
 import { CameraWorld3D } from "../stage/CameraWorld3D";
 import type { World3DSceneItem } from "../stage/CameraWorld3D";
 import { MorphHammerStage } from "../stage/MorphHammerStage";
@@ -37,6 +46,8 @@ import { TimelineChronicleScene } from "../explainer/TimelineChronicleScene";
 
 export interface StoryboardPlayerProps extends MotionTimelineProps, McBaseProps {
   storyboard: VoxelVideoStoryboard;
+  /** Optional non-destructive DirectorPatchSpec (cursor bends, 3D rig offsets, loupes, scene trims). */
+  patch?: DirectorPatchSpec | null;
   /** Override storyboard aspect ratio dynamically (e.g. preview 16:9 & 9:16 side-by-side). */
   aspectRatio?: VideoAspectRatio;
   /** Override storyboard theme dynamically. */
@@ -53,6 +64,8 @@ export interface StoryboardPlayerProps extends MotionTimelineProps, McBaseProps 
   paused?: boolean;
   fixedViewport?: boolean;
   onFrameChange?: (frame: number) => void;
+  /** Internal inspector hook receiving resolved cursor waypoints from mounted scenes. */
+  onReportSceneWaypoints?: (sceneId: string, waypoints: KinematicWaypoint[]) => void;
 }
 
 function renderSceneContent(
@@ -110,23 +123,103 @@ function renderSceneContent(
   }
 }
 
-function renderSceneBody(
+function wrapSceneWithDirectorOverrides(
   spec: StoryboardSceneSpec,
+  sceneStartFrame: number,
   localFrame: number,
   durationFrames: number,
   fps: number,
-  staticMode: boolean
+  staticMode: boolean,
+  override?: SceneDirectorOverride,
+  onReportWaypoints?: (sceneId: string, waypoints: KinematicWaypoint[]) => void
+): React.ReactNode {
+  const coreNode = renderSceneContent(spec, localFrame, durationFrames, fps, staticMode);
+  const loupe = override?.focusLoupe;
+  const customCursor = override?.customCursor;
+
+  const decorated = (
+    <div
+      data-mc-component={spec.type}
+      data-mc-slot={spec.id}
+      style={{ position: "relative", width: "100%", height: "100%" }}
+    >
+      {loupe?.enabled ? (
+        <SpotlightLoupe
+          targetRect={{
+            x: Math.max(2, Math.min(82, loupe.xPercent - 12)),
+            y: Math.max(2, Math.min(80, loupe.yPercent - 12)),
+            w: 24,
+            h: 24,
+          }}
+          title={loupe.label || spec.label || "关键细节锁定"}
+          revealFrame={6}
+          frame={localFrame}
+          fps={fps}
+          staticMode={staticMode}
+        >
+          {coreNode}
+        </SpotlightLoupe>
+      ) : (
+        coreNode
+      )}
+      {customCursor && customCursor.waypoints.length > 0 && (
+        <ActionCursor
+          cursorId={customCursor.id}
+          variant={customCursor.variant}
+          waypoints={customCursor.waypoints}
+          frame={localFrame}
+          fps={fps}
+          staticMode={staticMode}
+        />
+      )}
+    </div>
+  );
+
+  return (
+    <DirectorSceneProvider
+      value={{
+        sceneId: spec.id,
+        sceneStartFrame,
+        sceneDurationFrames: durationFrames,
+        override,
+        onReportWaypoints,
+      }}
+    >
+      {decorated}
+    </DirectorSceneProvider>
+  );
+}
+
+function renderSceneBody(
+  spec: StoryboardSceneSpec,
+  sceneStartFrame: number,
+  localFrame: number,
+  durationFrames: number,
+  fps: number,
+  staticMode: boolean,
+  override?: SceneDirectorOverride,
+  onReportWaypoints?: (sceneId: string, waypoints: KinematicWaypoint[]) => void
 ): React.ReactNode {
   return (
     <VideoCameraRig
       preset={spec.camera ?? "static"}
       durationFrames={durationFrames}
       shakeFrames={spec.cameraShakeFrames}
+      rigOffset={override?.rigOffset}
       frame={localFrame}
       fps={fps}
       staticMode={staticMode}
     >
-      {renderSceneContent(spec, localFrame, durationFrames, fps, staticMode)}
+      {wrapSceneWithDirectorOverrides(
+        spec,
+        sceneStartFrame,
+        localFrame,
+        durationFrames,
+        fps,
+        staticMode,
+        override,
+        onReportWaypoints
+      )}
     </VideoCameraRig>
   );
 }
@@ -135,7 +228,8 @@ function renderSceneBody(
  * End-to-end declarative JSON Storyboard player & headless render target.
  */
 export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
-  storyboard,
+  storyboard: rawStoryboard,
+  patch,
   aspectRatio,
   theme,
   cameraMode,
@@ -147,12 +241,17 @@ export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
   paused = false,
   fixedViewport = false,
   onFrameChange,
+  onReportSceneWaypoints,
   frame,
   fps: fpsProp,
   staticMode = false,
   className,
   style,
 }) => {
+  const storyboard = useMemo(
+    () => (patch ? applyDirectorPatch(rawStoryboard, patch) : rawStoryboard),
+    [rawStoryboard, patch]
+  );
   const fps = fpsProp ?? storyboard.fps ?? 30;
   const activeAspect = aspectRatio ?? storyboard.aspectRatio;
   const activeTheme = theme ?? storyboard.theme;
@@ -164,7 +263,20 @@ export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
   const [trackedFrame, setTrackedFrame] = useState(0);
   const activeGlobalFrame = frame ?? trackedFrame;
 
-  const audioCues = useMemo(() => extractStoryboardAudioCues(storyboard), [storyboard]);
+  const audioCues = useMemo(
+    () => extractStoryboardAudioCues(rawStoryboard, patch),
+    [rawStoryboard, patch]
+  );
+
+  const sceneStartFrames = useMemo(() => {
+    const starts: number[] = [];
+    let acc = 0;
+    for (const sc of storyboard.scenes) {
+      starts.push(acc);
+      acc += Math.max(1, sc.durationFrames);
+    }
+    return starts;
+  }, [storyboard.scenes]);
 
   const activeSceneMeta = useMemo(() => {
     if (storyboard.scenes.length === 0) return null;
@@ -234,20 +346,29 @@ export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
 
   const sceneItems = useMemo<VideoSceneItem[]>(
     () =>
-      storyboard.scenes.map((spec) => ({
+      storyboard.scenes.map((spec, idx) => ({
         id: spec.id,
         durationFrames: spec.durationFrames,
         transition: spec.transition,
         transitionFrames: spec.transitionFrames,
         render: (localFrame, durationFrames) =>
-          renderSceneBody(spec, localFrame, durationFrames, fps, staticMode),
+          renderSceneBody(
+            spec,
+            sceneStartFrames[idx] ?? 0,
+            localFrame,
+            durationFrames,
+            fps,
+            staticMode,
+            patch?.sceneOverrides?.[spec.id],
+            onReportSceneWaypoints
+          ),
       })),
-    [storyboard, fps, staticMode]
+    [storyboard, sceneStartFrames, fps, staticMode, patch, onReportSceneWaypoints]
   );
 
   const world3DItems = useMemo<World3DSceneItem[]>(
     () =>
-      storyboard.scenes.map((spec) => {
+      storyboard.scenes.map((spec, idx) => {
         const accentColor =
           spec.type === "workspace-simulation" ||
           spec.type === "funnel-flow" ||
@@ -288,15 +409,24 @@ export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
           accentColor,
           preferredHeight,
           render: (localFrame, durationFrames) =>
-            renderSceneContent(spec, localFrame, durationFrames, fps, staticMode),
+            renderSceneBody(
+              spec,
+              sceneStartFrames[idx] ?? 0,
+              localFrame,
+              durationFrames,
+              fps,
+              staticMode,
+              patch?.sceneOverrides?.[spec.id],
+              onReportSceneWaypoints
+            ),
         };
       }),
-    [storyboard, fps, staticMode, isPortrait]
+    [storyboard, sceneStartFrames, fps, staticMode, isPortrait, patch, onReportSceneWaypoints]
   );
 
   const morphHammerItems = useMemo<MorphHammerSceneItem[]>(
     () =>
-      storyboard.scenes.map((spec) => {
+      storyboard.scenes.map((spec, idx) => {
         const accentColor =
           spec.type === "workspace-simulation" ||
           spec.type === "funnel-flow" ||
@@ -343,10 +473,19 @@ export const StoryboardPlayer: React.FC<StoryboardPlayerProps> = ({
           frameless: isFrameless,
           outHammer: spec.morphHammer,
           render: (localFrame, durationFrames) =>
-            renderSceneContent(spec, localFrame, durationFrames, fps, staticMode),
+            renderSceneBody(
+              spec,
+              sceneStartFrames[idx] ?? 0,
+              localFrame,
+              durationFrames,
+              fps,
+              staticMode,
+              patch?.sceneOverrides?.[spec.id],
+              onReportSceneWaypoints
+            ),
         };
       }),
-    [storyboard, fps, staticMode, isPortrait]
+    [storyboard, sceneStartFrames, fps, staticMode, isPortrait, patch, onReportSceneWaypoints]
   );
 
   const sequenceEl = (

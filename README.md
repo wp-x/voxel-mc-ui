@@ -280,10 +280,14 @@ pnpm build      # 打包静态演示站
 cp .env.example .env.local
 node scripts/synthesize_voiceover.mjs --presets science-explainer,business-commentary,explainer-short
 
-# 第二步：导出 MP4（本机只要有 Chrome 和 FFmpeg 就能跑）
+# 第二步：打开独立全屏视频剪辑台 VoxelCut Studio（http://127.0.0.1:4399/?studio=1）
+# 支持新建空白工程/导入 JSON、21 套分镜增删排序、右侧表单实时改文案/数据、一键合成 IndexTTS2 配音锁帧与网页直出 MP4
+pnpm studio
+
+# 或者命令行一键直出 MP4（有 FFmpeg 自动走 H.265；即使没装 FFmpeg 也能靠 Chrome 原生 WebCodecs + 纯 TS MIT 封装器直出！）
 node scripts/render_video.mjs --preset science-explainer --aspect 16:9 --theme dawn --out out/science-16x9.mp4
 
-# 或者用仓库内置的 Remotion 工程渲染（支持显卡硬件编码导出 1080p H.265）：
+# 进阶：使用仓库内置的 Remotion 工程渲染（支持独立 GPU 硬件编码导出 1080p H.265）：
 pnpm --dir remotion-studio install
 pnpm --dir remotion-studio exec remotion render ScienceExplainer16x9 ../out/science-16x9.mp4 --codec h265
 ```
@@ -316,7 +320,7 @@ export function PostPage({ children }: { children: React.ReactNode }) {
 | :--- | :--- |
 | `voxel-mc-ui` | 全部组件（游戏、博客、官网、视频都在里面） |
 | `voxel-mc-ui/web` | 只拿博客和官网组件，打包体积小 |
-| `voxel-mc-ui/video` | 21 种视频场景、3D 镜头引擎、背景音乐合成与播放器 |
+| `voxel-mc-ui/video` | 21 种视频场景、3D 镜头引擎、无头导演内核（`DirectorPatch` / `TakeLedger` / `StagePin` / 纯 TS `muxToIsoMp4`）、背景音乐合成与播放器 |
 | `voxel-mc-ui/video-catalog.json` | 给 AI 看的 21 种视频场景目录和字数限制 |
 | `voxel-mc-ui/styles.css` / `prose.css` | 7 套主题样式和静态 HTML 长文排版（Astro / Hugo 可以直接用，不写 JS） |
 | `voxel-mc-ui/tailwind-preset` | 配合 Tailwind v3/v4 用，不会把标题和列表样式清掉 |

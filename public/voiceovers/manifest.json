@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:02:54.217Z",
+  "generatedAt": "2026-12-30T03:34:13.306Z",
   "endpoint": "env:INDEXTTS2_URL",
   "atempo": 1.12,
   "presets": {
@@ -235,6 +235,53 @@
           "voiceDurationSec": 5.46,
           "startOffsetSec": 0.16,
           "durationFrames": 198
+        }
+      ]
+    },
+    "director-showcase": {
+      "bgmStyle": "tech-pulse",
+      "bgmVolume": 0.26,
+      "totalFrames": 1043,
+      "scenes": [
+        {
+          "id": "dw1-composer",
+          "voiceover": "做代码动画最怕一锤子买卖，先把分镜脚本和组件库喂给智能体生成初稿。",
+          "wavPath": "voiceovers/director-showcase/dw1-composer.wav",
+          "voiceDurationSec": 5.02,
+          "startOffsetSec": 0.16,
+          "durationFrames": 170
+        },
+        {
+          "id": "dw2-editor",
+          "voiceover": "手调鼠标弧度和三维镜头时，精修补丁和基线代码彻底隔离，续改文案绝不丢参数。",
+          "wavPath": "voiceovers/director-showcase/dw2-editor.wav",
+          "voiceDurationSec": 6.73,
+          "startOffsetSec": 0.16,
+          "durationFrames": 221
+        },
+        {
+          "id": "dw3-dossier",
+          "voiceover": "审片发现字号越界不用靠嘴猜，框选画面自动嗅探组件路径，一键生成返修工单。",
+          "wavPath": "voiceovers/director-showcase/dw3-dossier.wav",
+          "voiceDurationSec": 6.7,
+          "startOffsetSec": 0.16,
+          "durationFrames": 221
+        },
+        {
+          "id": "dw4-circuit",
+          "voiceover": "导出环节自带纯脚本封装器，就算电脑没装转码工具，也能靠浏览器原生编码直出成片。",
+          "wavPath": "voiceovers/director-showcase/dw4-circuit.wav",
+          "voiceDurationSec": 6.21,
+          "startOffsetSec": 0.16,
+          "durationFrames": 206
+        },
+        {
+          "id": "dw5-3dchart",
+          "voiceover": "拉成三维柱阵看交付效率，人机协同导演台把返修收敛速度直接拉升到百分之九十六。",
+          "wavPath": "voiceovers/director-showcase/dw5-3dchart.wav",
+          "voiceDurationSec": 6.38,
+          "startOffsetSec": 0.16,
+          "durationFrames": 225
         }
       ]
     }

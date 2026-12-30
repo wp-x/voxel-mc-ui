@@ -32,7 +32,7 @@
   - **AI / Agent 实操（9 套 `agent`）**：`workspace-simulation`、`terminal-session`、`code-editor`、`tool-circuit`、`agent-composer`、`agent-thinking`、`approval-gate`、`subagent-chorus`、`diff-to-outcome`。
   - **数据与包装（6 套）**：`voxel-3d-chart`（真 3D 六面体素柱状图）、`measured-bars`、`arena-duel`、`before-after-wipe`、`chapter-bumper`、`concept-reframe`。
 - **双 3D 导演模式**：`cameraMode: "morph-hammer"`（7 种 AE 视觉锤：`skill-rack` / `emerald-patch` / `energy-bar` / `voxel-bricks` / `gear-core` / `dossier-seal` / `crown-emblem`）或 `cameraMode: "world-3d"`（无限画布一镜到底）。
-- **声画同步与动感配乐**：每幕 24–38 字口语 `voiceover`（避开 `# / -> × %`），`showSubtitles: true`，`audio.bgmStyle` 可选 `tech-pulse` / `editorial-groove` / `arena-hype` / `minimal-focus`，配音命令 `INDEXTTS2_URL=<你的TTS地址> node scripts/synthesize_voiceover.mjs` + 渲染命令 `node scripts/render_video.mjs` 或 `pnpm --dir remotion-studio exec remotion render <CompId> ../out/video.mp4 --codec h265`。
+- **声画同步、非破坏性精修与开源双擎出片**：每幕 24–38 字口语 `voiceover`（避开 `# / -> × %`），`showSubtitles: true`，`audio.bgmStyle` 可选 `tech-pulse` / `editorial-groove` / `arena-hype` / `minimal-focus`；交互导演台运行 `pnpm studio`（支持四轨时间轴、直拖鼠标微弧/聚光镜写入非破坏性 `DirectorPatch`、DOM 语义帧钉 AI 返修工单、A/B 版本对比与离线审片单页导出）；命令行出片 `node scripts/render_video.mjs --engine auto`（有 FFmpeg 自动走 H.265，无 FFmpeg 自动走 Chrome 原生 WebCodecs + 纯 TS MIT MP4 封装器直出）或 `pnpm --dir remotion-studio exec remotion render <CompId> ../out/video.mp4 --codec h265`。
 
 ## 三、在线规范参考
 - 机器可读总索引：https://wp-x.github.io/voxel-mc-ui/llms.txt
